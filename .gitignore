@@ -55,3 +55,7 @@ src/main/neoforge-resources/META-INF/neoforge.mods.toml
 pmd-rules.xml
 /buildSrc
 /versions
+
+# AstraBots
+
+agentspace/
