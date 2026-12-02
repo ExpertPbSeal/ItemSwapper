@@ -35,16 +35,6 @@ fun isTelemetryEntry(name: String): Boolean =
         name == "dev/tr7zw/transition/TRansitionBootstrap.class" ||
         name == "dev/tr7zw/transition/mixin/MinecraftMixin.class"
 
-fun stripFabricEntrypoint(bytes: ByteArray): ByteArray {
-    val json = JsonSlurper().parseText(bytes.toString(Charsets.UTF_8)) as MutableMap<Any?, Any?>
-    val entrypoints = json["entrypoints"] as? MutableMap<Any?, Any?>
-    entrypoints?.remove("client")
-    if (entrypoints != null && entrypoints.isEmpty()) {
-        json.remove("entrypoints")
-    }
-    return JsonOutput.toJson(json).toByteArray()
-}
-
 fun stripTelemetryMixin(bytes: ByteArray): ByteArray {
     val json = JsonSlurper().parseText(bytes.toString(Charsets.UTF_8)) as MutableMap<Any?, Any?>
     val client = json["client"] as? MutableList<Any?>
@@ -81,13 +71,13 @@ if (stubSourceDir.exists()) {
 ZipFile(transitionInput).use { source ->
     ZipOutputStream(sanitizedJar.outputStream()).use { target ->
         source.entries().asSequence()
-            .filter { !isTelemetryEntry(it.name) }
+            .filter { !isTelemetryEntry(it.name) && it.name != "fabric.mod.json" }
             .forEach { entry ->
                 val bytes = source.getInputStream(entry).use { it.readBytes() }
-                val sanitized = when (entry.name) {
-                    "fabric.mod.json" -> stripFabricEntrypoint(bytes)
-                    "transition.mixins.json" -> stripTelemetryMixin(bytes)
-                    else -> bytes
+                val sanitized = if (entry.name == "transition.mixins.json") {
+                    stripTelemetryMixin(bytes)
+                } else {
+                    bytes
                 }
                 target.putNextEntry(ZipEntry(entry.name))
                 target.write(sanitized)

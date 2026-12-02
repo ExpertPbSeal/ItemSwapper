@@ -68,7 +68,10 @@ public final class RenderHelper {
     }
 
     public static void renderGuiItemCount(Font font, String text, int i, int j, int color, RenderContext graphics) {
+        graphics.getPose().pushPose();
+        graphics.getPose().translate(0, 0, 200);
         renderGuiItemText(font, text, (i + 19 - 2 - font.width(text)), (j + 6 + 3), color, graphics);
+        graphics.getPose().popPose();
     }
 
     public static void renderGuiItemName(Font font, String text, int i, int j, int color, RenderContext graphics) {

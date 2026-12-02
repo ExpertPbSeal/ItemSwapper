@@ -18,7 +18,7 @@ Adds an item switch interface triggered by pressing a hotkey(Default: `R`). Depe
 
 ## Dependencies
 
-- FabricAPI
+- NeoForge
 
 ## Credits
 

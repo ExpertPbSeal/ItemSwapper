@@ -33,31 +33,10 @@ public final class ClientNetworkUtil {
     }
 
     public static void sendPacket(CustomPacketPayloadSupport payload) {
-        //? if fabric {
-        dev.tr7zw.transition.loader.networking.ClientNetworkUtil.sendPacket(payload);
-        //? } else {
         net.neoforged.neoforge.network.PacketDistributor.sendToServer(payload);
-        //? }
     }
 
     public static void registerPackets(Consumer<RegisterHander> consumer) {
-        //? if fabric {
-        dev.tr7zw.transition.loader.networking.ClientNetworkUtil
-                .registerPackets(transitionHandler -> consumer.accept(new RegisterHander() {
-                    @Override
-                    public <T extends CustomPacketPayloadSupport> void registerServerCustomPacket(Class<T> type,
-                            ResourceLocation id, Function<FriendlyByteBuf, T> factory, T instance) {
-                        transitionHandler.registerServerCustomPacket(type, id, factory);
-                    }
-
-                    @Override
-                    public <T extends CustomPacketPayloadSupport> void registerClientCustomPacket(Class<T> type,
-                            ResourceLocation id, Function<FriendlyByteBuf, T> factory, T instance,
-                            Consumer<T> handler) {
-                        transitionHandler.registerClientCustomPacket(type, id, factory, handler);
-                    }
-                }));
-        //? } else {
         consumer.accept(new RegisterHander() {
             @Override
             public <T extends CustomPacketPayloadSupport> void registerServerCustomPacket(Class<T> type,
@@ -72,6 +51,5 @@ public final class ClientNetworkUtil {
                 NeoForgeNetwork.registerClientHandler(id, handler);
             }
         });
-        //? }
     }
 }

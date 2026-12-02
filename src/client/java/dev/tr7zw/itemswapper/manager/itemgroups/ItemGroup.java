@@ -9,7 +9,7 @@ import net.minecraft.resources.*;
 import net.minecraft.world.item.Item;
 
 /**
- * Lombok afaik doesn't work for Loom, so using spark to generate the builder
+ * Using spark to generate the builder because Lombok does not work here
  * 
  * @author tr7zw
  *

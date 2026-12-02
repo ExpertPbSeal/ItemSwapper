@@ -20,10 +20,8 @@ import dev.tr7zw.itemswapper.manager.itemgroups.Shortcut;
 import dev.tr7zw.itemswapper.manager.shortcuts.LinkShortcut;
 import dev.tr7zw.itemswapper.util.ItemUtil;
 import dev.tr7zw.transition.mc.ComponentProvider;
-import dev.tr7zw.transition.mc.GeneralUtil;
 
 import net.minecraft.resources.*;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.Item;
@@ -460,27 +458,5 @@ public class SwapperResourceLoader implements ResourceManagerReloadListener {
             return itemList.toArray(new Item[0]);
         }
         return null;
-    }
-
-    public static class ResourceLoaderInit {
-
-        public static void init() {
-            //? if fabric {
-            //? if >= 26.1 {
-
-            /*net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(
-                    GeneralUtil.getResourceLocation("itemswapper:reloader"), new FabricSwapperResourceLoader());
-            *///? } else if >= 1.21.10 {
-
-            /*net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(
-                    GeneralUtil.getResourceLocation("itemswapper:reloader"), new FabricSwapperResourceLoader());
-            *///? } else {
-
-            net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(PackType.CLIENT_RESOURCES)
-                    .registerReloadListener(
-                            (net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener) new FabricSwapperResourceLoader());
-            //? }
-            //? }
-        }
     }
 }

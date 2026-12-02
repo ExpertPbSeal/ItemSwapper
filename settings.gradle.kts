@@ -1,14 +1,10 @@
-import groovy.json.JsonSlurper
 import java.io.File
 
 pluginManagement {
     val stonecutterVersion = settings.providers.gradleProperty("stonecutter_version").get()
     val spotlessVersion = settings.providers.gradleProperty("spotless_version").get()
-    val loomVersion = settings.providers.gradleProperty("loom_version").get()
-    val architecturyLoomVersion = settings.providers.gradleProperty("architectury_loom_version").get()
     val modDevVersion = settings.providers.gradleProperty("moddevgradle_version").get()
     val shadowVersion = settings.providers.gradleProperty("shadow_version").get()
-    val jvmDowngraderVersion = settings.providers.gradleProperty("jvmdowngrader_version").get()
     val modPublishVersion = settings.providers.gradleProperty("mod_publish_version").get()
 
     repositories {
@@ -22,11 +18,8 @@ pluginManagement {
     plugins {
         id("dev.kikugie.stonecutter") version stonecutterVersion
         id("com.diffplug.spotless") version spotlessVersion
-        id("dev.architectury.loom") version architecturyLoomVersion
-        id("net.fabricmc.fabric-loom") version loomVersion
         id("net.neoforged.moddev") version modDevVersion
         id("com.gradleup.shadow") version shadowVersion
-        id("xyz.wagyourtail.jvmdowngrader") version jvmDowngraderVersion
         id("me.modmuss50.mod-publish-plugin") version modPublishVersion
     }
 }
@@ -101,35 +94,13 @@ gradle.beforeProject {
 
 include(":XTVersionless")
 
-fun readVersionList(file: File): List<String> {
-    if (!file.exists()) {
-        return emptyList()
-    }
-    val json = JsonSlurper().parseText(file.readText().removePrefix("\uFEFF")) as Map<*, *>
-    return (json["versions"] as? List<*>).orEmpty().map { it.toString() }
-}
-
 stonecutter {
     kotlinController.set(true)
-    centralScript.set("common.gradle.kts")
+    centralScript.set("commonNeoGradle.gradle.kts")
 
     create(rootProject) {
-        if (file("legacy.json").exists() && !file("skipLegacy").exists()) {
-            readVersionList(file("legacy.json")).forEach { version ->
-                version(version, version.split("-")[0])
-            }
-        }
-
-        readVersionList(file("modern.json")).forEach { version ->
-            val script = when {
-                version.endsWith("-fabric") -> "commonLoom.gradle.kts"
-                version.endsWith("-neoforge") -> "commonNeoGradle.gradle.kts"
-                else -> "common.gradle.kts"
-            }
-            version(version, version.split("-")[0]).buildscript(script)
-        }
-
-        vcsVersion.set(file("versions/mainProject").readText().removePrefix("\uFEFF").trim())
+        version("1.21.1-neoforge", "1.21.1").buildscript("commonNeoGradle.gradle.kts")
+        vcsVersion.set("1.21.1-neoforge")
     }
 }
 
