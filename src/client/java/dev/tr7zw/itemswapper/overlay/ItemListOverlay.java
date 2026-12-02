@@ -15,7 +15,7 @@ import dev.tr7zw.itemswapper.manager.itemgroups.ItemList;
 import dev.tr7zw.itemswapper.overlay.logic.*;
 import dev.tr7zw.itemswapper.packets.*;
 import dev.tr7zw.itemswapper.packets.serverbound.*;
-import dev.tr7zw.transition.loader.networking.*;
+import dev.tr7zw.itemswapper.network.ClientNetworkUtil;
 import dev.tr7zw.transition.mc.*;
 import dev.tr7zw.trender.gui.client.RenderContext;
 import net.minecraft.ChatFormatting;

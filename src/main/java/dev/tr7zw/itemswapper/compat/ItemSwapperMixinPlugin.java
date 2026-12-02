@@ -5,21 +5,27 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
 
-import net.fabricmc.api.*;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 import com.google.common.collect.ImmutableMap;
 
-import net.fabricmc.loader.api.FabricLoader;
+import dev.tr7zw.transition.loader.ModLoaderUtil;
 
 public class ItemSwapperMixinPlugin implements IMixinConfigPlugin {
     private static final Supplier<Boolean> TRUE = () -> true;
 
-    private static final Map<String, Supplier<Boolean>> CONDITIONS = ImmutableMap.of(
-            "dev.tr7zw.itemswapper.mixin.LitematicaMixin", () -> FabricLoader.getInstance().isModLoaded("litematica")
-                    && FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT);
+    private static final Map<String, Supplier<Boolean>> CONDITIONS = ImmutableMap
+            .of("dev.tr7zw.itemswapper.mixin.LitematicaMixin", ItemSwapperMixinPlugin::isLitematicaLoaded);
+
+    private static boolean isLitematicaLoaded() {
+        try {
+            return ModLoaderUtil.isModLoaded("litematica");
+        } catch (Throwable t) {
+            return false;
+        }
+    }
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {

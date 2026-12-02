@@ -1,3 +1,4 @@
+//? if fabric {
 //? if >= 1.21 {
 package dev.tr7zw.itemswapper.compat;
 
@@ -105,4 +106,5 @@ public class LitematicaSupport implements ISchematicPickBlockEventListener {
         }
     }
 }
+//? }
 //? }

@@ -2,7 +2,6 @@ package dev.tr7zw.itemswapper.overlay.logic;
 
 import java.util.*;
 
-import dev.tr7zw.itemswapper.ItemSwapperMod;
 import dev.tr7zw.itemswapper.ItemSwapperSharedMod;
 import dev.tr7zw.itemswapper.api.AvailableSlot;
 import dev.tr7zw.itemswapper.manager.itemgroups.ItemEntry;
@@ -10,7 +9,7 @@ import dev.tr7zw.itemswapper.manager.itemgroups.ItemGroup;
 import dev.tr7zw.itemswapper.overlay.SwitchItemOverlay;
 import dev.tr7zw.itemswapper.packets.*;
 import dev.tr7zw.itemswapper.packets.serverbound.*;
-import dev.tr7zw.transition.loader.networking.*;
+import dev.tr7zw.itemswapper.network.ClientNetworkUtil;
 import dev.tr7zw.transition.mc.*;
 import dev.tr7zw.itemswapper.util.RenderHelper;
 import dev.tr7zw.itemswapper.util.RenderHelper.SlotEffect;
@@ -86,7 +85,8 @@ public class PaletteWidget extends ItemGridWidget {
         ItemEntry entry = itemGroup.getItem(slot.id());
         if (entry != null && entry.getItem() != Items.AIR) {
             // try to open the new page
-            if (overlay.openPage(ItemSwapperMod.instance.getItemGroupManager().getNextPage(itemGroup, entry, -1))) {
+            if (overlay
+                    .openPage(ItemSwapperSharedMod.instance.getItemGroupManager().getNextPage(itemGroup, entry, -1))) {
                 overlay.selectIcon("item|" + Item.getId(entry.getItem()), xOffset, yOffset);
             }
         }
@@ -108,7 +108,7 @@ public class PaletteWidget extends ItemGridWidget {
                 ItemSwapperSharedMod.instance.setLastItem(entry.getItem());
                 ItemSwapperSharedMod.instance
                         .setLastPage(overlay.getLastPages().get(overlay.getLastPages().size() - 1));
-                ItemSwapperMod.instance.getItemGroupManager().setLastPickedItem(entry.getItem(), itemGroup);
+                ItemSwapperSharedMod.instance.getItemGroupManager().setLastPickedItem(entry.getItem(), itemGroup);
                 return false;
             }
             boolean changed = ItemSwapperSharedMod.instance.getItemManager().grabLocalItem(entry.getItem(), false);
@@ -116,7 +116,7 @@ public class PaletteWidget extends ItemGridWidget {
                 ItemSwapperSharedMod.instance.setLastItem(entry.getItem());
                 ItemSwapperSharedMod.instance
                         .setLastPage(overlay.getLastPages().get(overlay.getLastPages().size() - 1));
-                ItemSwapperMod.instance.getItemGroupManager().setLastPickedItem(entry.getItem(), itemGroup);
+                ItemSwapperSharedMod.instance.getItemGroupManager().setLastPickedItem(entry.getItem(), itemGroup);
                 return false;
             }
             List<AvailableSlot> slots = getItem(guiSlot.id());

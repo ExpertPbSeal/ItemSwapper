@@ -1,4 +1,6 @@
-stonecutter {
+import dev.kikugie.stonecutter.build.StonecutterBuildExtension
+
+configure<StonecutterBuildExtension> {
     replacements.string(current.parsed >= "1.21.11") {
         replace("org.aperlambda.lambdacommon.Identifier", "org.aperlambda.lambdacommon.Identifier") // Do not rename this
         replace("clientboundCustomPayloadPacket.getIdentifier()", "clientboundCustomPayloadPacket.getIdentifier()") // Do not rename this

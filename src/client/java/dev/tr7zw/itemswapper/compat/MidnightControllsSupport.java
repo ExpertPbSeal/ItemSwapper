@@ -1,3 +1,4 @@
+//? if fabric {
 //? if < 26.1 {
 package dev.tr7zw.itemswapper.compat;
 
@@ -169,4 +170,5 @@ public class MidnightControllsSupport implements CompatHandler {
     }
 
 }
+//? }
 //? }

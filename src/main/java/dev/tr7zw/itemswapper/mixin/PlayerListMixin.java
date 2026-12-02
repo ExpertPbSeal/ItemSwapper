@@ -27,12 +27,12 @@ public class PlayerListMixin {
 
         /*public void placeNewPlayer(Connection connection, ServerPlayer serverPlayer, CallbackInfo ci) {
         *///? }
-        ItemSwapperServerMod.INSTANCE.getPlayerManager().onJoin(serverPlayer);
+        ItemSwapperSharedServer.INSTANCE.getPlayerManager().onJoin(serverPlayer);
     }
 
     @Inject(method = "remove", at = @At("HEAD"))
     public void remove(ServerPlayer player, CallbackInfo ci) {
-        ItemSwapperServerMod.INSTANCE.getPlayerManager().onLeave(player);
+        ItemSwapperSharedServer.INSTANCE.getPlayerManager().onLeave(player);
     }
 
 }

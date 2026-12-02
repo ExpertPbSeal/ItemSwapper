@@ -1,3 +1,4 @@
+//? if fabric {
 package dev.tr7zw.itemswapper;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
@@ -12,3 +13,4 @@ public class ItemSwapperModMenu implements ModMenuApi {
     }
 
 }
+//? }

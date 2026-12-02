@@ -3,7 +3,6 @@ package dev.tr7zw.itemswapper.overlay.logic;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import dev.tr7zw.itemswapper.ItemSwapperMod;
 import dev.tr7zw.itemswapper.ItemSwapperSharedMod;
 import dev.tr7zw.itemswapper.api.AvailableSlot;
 import dev.tr7zw.itemswapper.api.client.ItemSwapperClientAPI.OnSwap;
@@ -40,7 +39,7 @@ public abstract class InventoryAbstractWidget extends ItemGridWidget {
         if (!slots.isEmpty()) {
             AvailableSlot slot = slots.get(0);
             if (!slot.item().isEmpty()) {
-                overlay.openPage(ItemSwapperMod.instance.getItemGroupManager().getNextPage(null,
+                overlay.openPage(ItemSwapperSharedMod.instance.getItemGroupManager().getNextPage(null,
                         new ItemEntry(slot.item().getItem(), null), guiSlot.id() + 9));
             }
         }

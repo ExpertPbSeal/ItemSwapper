@@ -29,17 +29,11 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
-public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener,
-        ResourceManagerReloadListener {
+public class SwapperResourceLoader implements ResourceManagerReloadListener {
     public List<Builder> itemGroups = new ArrayList<>();
     public List<ItemList.Builder> itemLists = new ArrayList<>();
     public List<ItemGroupModifier> itemGroupModifiers = new ArrayList<>();
     public List<ItemListModifier> itemListModifiers = new ArrayList<>();
-
-    @Override
-    public ResourceLocation getFabricId() {
-        return getResourceLocation("itemswapper", "itemgroups");
-    }
 
     @Override
     public void onResourceManagerReload(ResourceManager resourceManager) {
@@ -471,19 +465,21 @@ public class SwapperResourceLoader implements net.fabricmc.fabric.api.resource.S
     public static class ResourceLoaderInit {
 
         public static void init() {
+            //? if fabric {
             //? if >= 26.1 {
 
             /*net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(
-                    GeneralUtil.getResourceLocation("itemswapper:reloader"), new SwapperResourceLoader());
+                    GeneralUtil.getResourceLocation("itemswapper:reloader"), new FabricSwapperResourceLoader());
             *///? } else if >= 1.21.10 {
 
             /*net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(
-                    GeneralUtil.getResourceLocation("itemswapper:reloader"), new SwapperResourceLoader());
+                    GeneralUtil.getResourceLocation("itemswapper:reloader"), new FabricSwapperResourceLoader());
             *///? } else {
 
             net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(PackType.CLIENT_RESOURCES)
                     .registerReloadListener(
-                            (net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener) new SwapperResourceLoader());
+                            (net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener) new FabricSwapperResourceLoader());
+            //? }
             //? }
         }
     }

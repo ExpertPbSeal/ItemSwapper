@@ -1,3 +1,4 @@
+//? if fabric {
 package dev.tr7zw.itemswapper;
 
 import dev.tr7zw.itemswapper.compat.*;
@@ -5,8 +6,8 @@ import dev.tr7zw.itemswapper.manager.*;
 import dev.tr7zw.itemswapper.overlay.*;
 import dev.tr7zw.itemswapper.packets.clientbound.*;
 import dev.tr7zw.itemswapper.packets.serverbound.*;
+import dev.tr7zw.itemswapper.network.ClientNetworkUtil;
 import dev.tr7zw.itemswapper.server.*;
-import dev.tr7zw.transition.loader.networking.*;
 import dev.tr7zw.transition.mc.*;
 import net.fabricmc.api.*;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.*;
@@ -105,3 +106,4 @@ public class ItemSwapperMod extends ItemSwapperSharedMod implements ClientModIni
     }
 
 }
+//? }

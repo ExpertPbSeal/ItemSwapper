@@ -1,3 +1,4 @@
+//? if fabric {
 package dev.tr7zw.itemswapper.compat;
 
 import org.joml.Vector2d;
@@ -99,3 +100,4 @@ public class ControlifyItemswapperEntrypoint implements ControlifyEntrypoint {
     }
 
 }
+//? }

@@ -22,7 +22,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 import static dev.tr7zw.transition.mc.GeneralUtil.getResourceLocation;
 import dev.tr7zw.itemswapper.ItemSwapperSharedMod;
@@ -37,8 +36,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.phys.HitResult.Type;
 
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
@@ -138,9 +135,30 @@ public class MinecraftMixin {
         ItemStack stack = getHitResultStack(this.hitResult, controlDown);
         *///? } else {
 
-    @Inject(method = "pickBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;findSlotMatchingItem(Lnet/minecraft/world/item/ItemStack;)I", shift = At.Shift.AFTER), cancellable = true, locals = LocalCapture.CAPTURE_FAILHARD)
-    private void pickBlockShulkerSupport(CallbackInfo ci, boolean creative, BlockEntity blockEntity, ItemStack stack,
-            Type type) {
+    @Unique
+    private ItemStack getPickBlockStack() {
+        if (this.hitResult == null) {
+            return ItemStack.EMPTY;
+        }
+        if (this.hitResult.getType() == HitResult.Type.BLOCK) {
+            BlockPos pos = ((BlockHitResult) this.hitResult).getBlockPos();
+            BlockState state = this.level.getBlockState(pos);
+            if (state.isAir()) {
+                return ItemStack.EMPTY;
+            }
+            return state.getBlock().getCloneItemStack(this.level, pos, state);
+        }
+        if (this.hitResult.getType() == HitResult.Type.ENTITY) {
+            ItemStack stack = ((EntityHitResult) this.hitResult).getEntity().getPickResult();
+            return stack == null ? ItemStack.EMPTY : stack;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    @Inject(method = "pickBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;findSlotMatchingItem(Lnet/minecraft/world/item/ItemStack;)I", shift = At.Shift.AFTER), cancellable = true)
+    private void pickBlockShulkerSupport(CallbackInfo ci) {
+        boolean creative = player.getAbilities().instabuild;
+        ItemStack stack = getPickBlockStack();
         //? }
         if (creative) {
             return;

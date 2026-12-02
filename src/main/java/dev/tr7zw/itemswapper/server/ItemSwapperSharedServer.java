@@ -5,10 +5,12 @@ import dev.tr7zw.itemswapper.packets.serverbound.*;
 import dev.tr7zw.itemswapper.server.manger.*;
 import dev.tr7zw.itemswapper.server.provider.*;
 import dev.tr7zw.itemswapper.util.*;
-import dev.tr7zw.transition.loader.networking.*;
+import dev.tr7zw.itemswapper.network.ServerNetworkUtil;
 import lombok.*;
-import net.fabricmc.fabric.api.event.lifecycle.v1.*;
+import net.minecraft.server.MinecraftServer;
 import org.apache.logging.log4j.*;
+
+import java.util.function.Consumer;
 
 public abstract class ItemSwapperSharedServer {
 
@@ -43,10 +45,10 @@ public abstract class ItemSwapperSharedServer {
             handler.registerServerCustomPacket(RequestAnyItemPayload.INSTANCE,
                     (payload, player) -> getItemHandler().switchToAnyItem(player, payload));
         });
-        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
-            LevelProvider.setServer(server);
-        });
+        onServerStarting(LevelProvider::setServer);
     }
+
+    protected abstract void onServerStarting(Consumer<MinecraftServer> listener);
 
     public ServerItemHandler getItemHandler() {
         return itemHandler;

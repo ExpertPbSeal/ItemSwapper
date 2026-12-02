@@ -5,7 +5,6 @@ import static dev.tr7zw.transition.mc.GeneralUtil.getResourceLocation;
 import java.util.Collections;
 import java.util.List;
 
-import dev.tr7zw.itemswapper.ItemSwapperMod;
 import dev.tr7zw.itemswapper.ItemSwapperSharedMod;
 import dev.tr7zw.itemswapper.api.AvailableSlot;
 import dev.tr7zw.itemswapper.api.client.ContainerProvider;
@@ -75,7 +74,7 @@ public class ContainerWidget extends ItemGridWidget {
         if (!slots.isEmpty()) {
             AvailableSlot slot = slots.get(0);
             if (!slot.item().isEmpty()) {
-                overlay.openPage(ItemSwapperMod.instance.getItemGroupManager().getNextPage(null,
+                overlay.openPage(ItemSwapperSharedMod.instance.getItemGroupManager().getNextPage(null,
                         new ItemEntry(slot.item().getItem(), null), -1));
             }
         }

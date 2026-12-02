@@ -2,8 +2,8 @@ package dev.tr7zw.itemswapper.server.manger;
 
 import dev.tr7zw.itemswapper.config.*;
 import dev.tr7zw.itemswapper.packets.clientbound.*;
+import dev.tr7zw.itemswapper.network.ServerNetworkUtil;
 import dev.tr7zw.itemswapper.server.*;
-import dev.tr7zw.transition.loader.networking.*;
 import net.minecraft.server.level.*;
 
 import java.util.*;
