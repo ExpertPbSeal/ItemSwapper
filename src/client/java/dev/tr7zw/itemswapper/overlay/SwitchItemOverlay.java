@@ -50,11 +50,11 @@ import net.minecraft.world.item.ItemStack;
 
 //? if >= 1.20.0 {
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 //? } else {
-/*
-import com.mojang.blaze3d.vertex.PoseStack;
+
+/*import com.mojang.blaze3d.vertex.PoseStack;
 *///? }
 
 public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
@@ -226,15 +226,15 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
     @Override
     //? if >= 26.1 {
 
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
+    /*public void extractRenderState(GuiGraphics graphics, int mouseX, int mouseY, float f) {
         RenderContext renderContext = new RenderContext(graphics);
-        //? } else if >= 1.20.0 {
+        *///? } else if >= 1.20.0 {
 
-        /*public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float f) {
         RenderContext renderContext = new RenderContext(graphics);
-        *///? } else {
-        /*
-            public void render(PoseStack pose, int mouseX, int mouseY, float f) {
+        //? } else {
+
+        /*public void render(PoseStack pose, int mouseX, int mouseY, float f) {
         RenderContext renderContext = new RenderContext(this, pose);
         *///? }
         int originX = minecraft.getWindow().getGuiScaledWidth() / 2 + globalXOffset;
@@ -262,24 +262,25 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
                 && !ControlifySupport.getInstance().isActive(this)) {
             //? if >= 1.21.5 {
 
-            //? } else if >= 1.21.2 {
+            /**///? } else if >= 1.21.2 {
 
             /*com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.CoreShaders.POSITION_TEX);
             *///? } else {
 
-            /*com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexShader);
-            *///? }
-               //? if < 1.21.6 {
+            com.mojang.blaze3d.systems.RenderSystem
+                    .setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexShader);
+            //? }
+            //? if < 1.21.6 {
 
-            /*renderContext.getPose().pushPose();
+            renderContext.getPose().pushPose();
             renderContext.getPose().translate(0, 0, dev.tr7zw.itemswapper.util.RenderHelper.LAYERS_CURSOR);
-            *///? }
+            //? }
             renderContext.blit(WidgetUtil.CURSOR_LOCATION, originX + (int) selectionHandler.getCursorX() - 12,
                     originY + (int) selectionHandler.getCursorY() - 12, 0, 0, 24, 24, 24, 24);
             //? if < 1.21.6 {
 
-            /*renderContext.getPose().popPose();
-            *///? }
+            renderContext.getPose().popPose();
+            //? }
         }
     }
 

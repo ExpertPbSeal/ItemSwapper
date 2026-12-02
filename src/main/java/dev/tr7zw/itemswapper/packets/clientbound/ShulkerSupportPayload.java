@@ -15,10 +15,10 @@ import net.minecraft.resources.*;
 public record ShulkerSupportPayload(boolean enabled) implements CustomPacketPayloadSupport {
 
     public static final ShulkerSupportPayload INSTANCE = new ShulkerSupportPayload(false);
-    public static final Identifier ID = McId.create(ItemSwapperBase.MODID, "enableshulker").id();
+    public static final ResourceLocation ID = McId.create(ItemSwapperBase.MODID, "enableshulker").id();
 
     @Override
-    public Identifier id() {
+    public ResourceLocation id() {
         return ID;
     }
 

@@ -33,8 +33,8 @@ public final class RenderHelper {
     public static final int LAYERS_TOOLTIP = 3000;
     public static final int LAYERS_CURSOR = 4000;
     //? } else {
-    /*
-    public static final int LAYERS_BACKGROUND = 0;
+
+    /*public static final int LAYERS_BACKGROUND = 0;
     public static final int LAYERS_SELECTION = 1;
     public static final int LAYERS_ITEM = 2;
     public static final int LAYERS_TOOLTIP = 400;
@@ -109,38 +109,38 @@ public final class RenderHelper {
         if (!arg2.isEmpty()) {
             //? if < 1.21.6 {
 
-            /*graphics.getPose().pushPose();
+            graphics.getPose().pushPose();
             graphics.getPose().translate(0, 0, 200);
-            *///? }
+            //? }
             ItemStack copy = arg2.copy();
             copy.setCount(1);
             if (effect != SlotEffect.NONE) {
                 RenderHelper.renderUnavailableItem(graphics, arg, copy, x, y, k, effect);
                 //? if < 1.21.6 {
 
-                /*graphics.getPose().popPose();
-                *///? }
+                graphics.getPose().popPose();
+                //? }
                 return;
             }
             graphics.renderItem(arg, copy, x, y, k);
             //? if >= 1.21.5 {
 
-            //? } else if >= 1.21.2 {
+            /**///? } else if >= 1.21.2 {
 
             /*com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.CoreShaders.POSITION_COLOR);
             *///? } else {
 
-            /*com.mojang.blaze3d.systems.RenderSystem
+            com.mojang.blaze3d.systems.RenderSystem
                     .setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
-            *///? }
+            //? }
             graphics.renderItemDecorations(minecraft.font, copy, x, y);
             int color = count > 64 ? 0xFFFFFF00 : 0xFFFFFFFF;
             if (count > 1)
                 RenderHelper.renderGuiItemCount(minecraft.font, "" + Math.min(64, count), x, y, color, graphics);
             //? if < 1.21.6 {
 
-            /*graphics.getPose().popPose();
-            *///? }
+            graphics.getPose().popPose();
+            //? }
         }
     }
 

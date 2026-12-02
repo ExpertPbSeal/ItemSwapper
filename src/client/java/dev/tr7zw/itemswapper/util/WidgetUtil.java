@@ -12,60 +12,61 @@ import net.minecraft.resources.*;
 
 public class WidgetUtil {
     @Deprecated // for <= 1.20.1
-    public static final Identifier WIDGETS_LOCATION = getResourceLocation("textures/gui/widgets.png");
-    public static final Identifier HOTBAR_OFFHAND_LEFT_SPRITE = getResourceLocation("hud/hotbar_offhand_left");
-    public static final Identifier CURSOR_LOCATION = getResourceLocation("itemswapper", "textures/gui/cursor.png");
-    public static final Identifier SELECTION_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation WIDGETS_LOCATION = getResourceLocation("textures/gui/widgets.png");
+    public static final ResourceLocation HOTBAR_OFFHAND_LEFT_SPRITE = getResourceLocation("hud/hotbar_offhand_left");
+    public static final ResourceLocation CURSOR_LOCATION = getResourceLocation("itemswapper",
+            "textures/gui/cursor.png");
+    public static final ResourceLocation SELECTION_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/selection.png");
-    public static final Identifier BACKGROUND_3_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_3_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_3_row.png");
-    public static final Identifier BACKGROUND_4_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_4_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_4_nocenter.png");
-    public static final Identifier BACKGROUND_5_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_5_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_5_plus.png");
-    public static final Identifier BACKGROUND_6_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_6_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_6_nocenter.png");
-    public static final Identifier BACKGROUND_7_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_7_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_7.png");
-    public static final Identifier BACKGROUND_8_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_8_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_8_nocenter.png");
-    public static final Identifier BACKGROUND_9_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_9_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_9.png");
-    public static final Identifier BACKGROUND_10_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_10_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_10.png");
-    public static final Identifier BACKGROUND_11_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_11_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_11.png");
-    public static final Identifier BACKGROUND_12_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_12_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_12_nocenter.png");
-    public static final Identifier BACKGROUND_13_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_13_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_13.png");
-    public static final Identifier BACKGROUND_14_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_14_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_14.png");
-    public static final Identifier BACKGROUND_15_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_15_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_15_nocenter.png");
-    public static final Identifier BACKGROUND_16_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_16_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_16_nocenter.png");
-    public static final Identifier BACKGROUND_18_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_18_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_18_half_aligned.png");
-    public static final Identifier BACKGROUND_20_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_20_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_20_nocenter.png");
-    public static final Identifier BACKGROUND_22_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_22_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_22_half_aligned.png");
-    public static final Identifier BACKGROUND_24_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_24_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_24_nocenter.png");
-    public static final Identifier BACKGROUND_25_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_25_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_25_nocenter.png");
-    public static final Identifier BACKGROUND_28_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_28_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_28.png");
-    public static final Identifier BACKGROUND_30_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_30_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_30.png");
-    public static final Identifier BACKGROUND_33_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_33_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_33.png");
-    public static final Identifier BACKGROUND_35_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_35_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_35.png");
-    public static final Identifier BACKGROUND_38_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_38_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_38.png");
-    public static final Identifier BACKGROUND_40_LOCATION = getResourceLocation("itemswapper",
+    public static final ResourceLocation BACKGROUND_40_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inv_wheel_40.png");
 
     private WidgetUtil() {
@@ -75,20 +76,20 @@ public class WidgetUtil {
     public static void renderBackground(WidgetArea widgetArea, RenderContext graphics, int originX, int originY) {
         //? if < 1.21.6 {
 
-        /*com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        *///? }
-           //? if >= 1.21.5 {
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        //? }
+        //? if >= 1.21.5 {
 
-        //? } else if >= 1.21.2 {
+        /**///? } else if >= 1.21.2 {
 
         /*com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.CoreShaders.POSITION_TEX);
         *///? } else {
 
-        /*com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         com.mojang.blaze3d.systems.RenderSystem
                 .setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexShader);
-        *///? }
+        //? }
         if (widgetArea.getBackgroundTexture() != null) {
             graphics.blit(widgetArea.getBackgroundTexture(), originX - (widgetArea.getBackgroundSizeX() / 2),
                     originY - (widgetArea.getBackgroundSizeY() / 2), 0, 0, widgetArea.getBackgroundSizeX(),
@@ -155,7 +156,7 @@ public class WidgetUtil {
         }
     }
 
-    public static void setupSlots(WidgetArea widgetArea, List<GuiSlot> slots, int[] lines, Identifier texture) {
+    public static void setupSlots(WidgetArea widgetArea, List<GuiSlot> slots, int[] lines, ResourceLocation texture) {
         int maxWidth = 0;
         for (int line : lines) {
             if (line > maxWidth) {
@@ -184,7 +185,7 @@ public class WidgetUtil {
     }
 
     public static void setupSlots(WidgetArea widgetArea, List<GuiSlot> slots, int width, int height,
-            boolean skipCorners, Identifier texture) {
+            boolean skipCorners, ResourceLocation texture) {
         int[] size = new int[height];
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -199,12 +200,12 @@ public class WidgetUtil {
     }
 
     public static void setupHalfGridSlots(WidgetArea widgetArea, List<GuiSlot> slots, int width, int height,
-            Identifier texture) {
+            ResourceLocation texture) {
         setupHalfGridSlots(widgetArea, slots, width, height, texture, false);
     }
 
     public static void setupHalfGridSlots(WidgetArea widgetArea, List<GuiSlot> slots, int width, int height,
-            Identifier texture, boolean flip) {
+            ResourceLocation texture, boolean flip) {
         int[] size = new int[height];
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {

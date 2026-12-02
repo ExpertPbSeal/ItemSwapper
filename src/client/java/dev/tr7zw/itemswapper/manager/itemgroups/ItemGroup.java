@@ -14,8 +14,8 @@ import net.minecraft.world.item.Item;
  * @author tr7zw
  *
  */
-public record ItemGroup(Identifier id, Component displayName, Item icon, int priority, boolean disableAutoLink,
-        Identifier fallbackLink, Identifier forcedLink, ItemEntry[] items, Set<Item> openOnlyItems,
+public record ItemGroup(ResourceLocation id, Component displayName, Item icon, int priority, boolean disableAutoLink,
+        ResourceLocation fallbackLink, ResourceLocation forcedLink, ItemEntry[] items, Set<Item> openOnlyItems,
         Set<Item> ignoreItems, List<Shortcut> shortcuts) {
 
     private ItemGroup(Builder builder) {
@@ -24,7 +24,7 @@ public record ItemGroup(Identifier id, Component displayName, Item icon, int pri
                 builder.shortcuts);
     }
 
-    public Identifier getId() {
+    public ResourceLocation getId() {
         return id;
     }
 
@@ -40,11 +40,11 @@ public record ItemGroup(Identifier id, Component displayName, Item icon, int pri
         return priority;
     }
 
-    public Identifier getFallbackLink() {
+    public ResourceLocation getFallbackLink() {
         return fallbackLink;
     }
 
-    public Identifier getForcedLink() {
+    public ResourceLocation getForcedLink() {
         return forcedLink;
     }
 
@@ -80,13 +80,13 @@ public record ItemGroup(Identifier id, Component displayName, Item icon, int pri
     }
 
     public static final class Builder {
-        private Identifier id;
+        private ResourceLocation id;
         private Component displayName;
         private Item icon;
         private int priority;
         private boolean disableAutoLink;
-        private Identifier fallbackLink;
-        private Identifier forcedLink;
+        private ResourceLocation fallbackLink;
+        private ResourceLocation forcedLink;
         private ItemEntry[] items;
         private Set<Item> openOnlyItems = Collections.emptySet();
         private Set<Item> ignoreItems = Collections.emptySet();
@@ -95,7 +95,7 @@ public record ItemGroup(Identifier id, Component displayName, Item icon, int pri
         private Builder() {
         }
 
-        public Builder withId(Identifier id) {
+        public Builder withId(ResourceLocation id) {
             this.id = id;
             return this;
         }
@@ -120,12 +120,12 @@ public record ItemGroup(Identifier id, Component displayName, Item icon, int pri
             return this;
         }
 
-        public Builder withFallbackLink(Identifier fallbackLink) {
+        public Builder withFallbackLink(ResourceLocation fallbackLink) {
             this.fallbackLink = fallbackLink;
             return this;
         }
 
-        public Builder withForcedLink(Identifier forcedLink) {
+        public Builder withForcedLink(ResourceLocation forcedLink) {
             this.forcedLink = forcedLink;
             return this;
         }
@@ -162,7 +162,7 @@ public record ItemGroup(Identifier id, Component displayName, Item icon, int pri
             return this;
         }
 
-        public Identifier getId() {
+        public ResourceLocation getId() {
             return id;
         }
 
@@ -178,11 +178,11 @@ public record ItemGroup(Identifier id, Component displayName, Item icon, int pri
             return disableAutoLink;
         }
 
-        public Identifier getFallbackLink() {
+        public ResourceLocation getFallbackLink() {
             return fallbackLink;
         }
 
-        public Identifier getForcedLink() {
+        public ResourceLocation getForcedLink() {
             return forcedLink;
         }
 

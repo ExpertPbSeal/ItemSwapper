@@ -9,10 +9,10 @@ public sealed interface Icon {
     record ItemIcon(ItemStack item, Component nameOverwrite) implements Icon {
     };
 
-    record TextureIcon(Identifier texture, Component name) implements Icon {
+    record TextureIcon(ResourceLocation texture, Component name) implements Icon {
     };
 
-    record LinkIcon(ItemStack item, Component nameOverwrite, Identifier nextId) implements Icon {
+    record LinkIcon(ItemStack item, Component nameOverwrite, ResourceLocation nextId) implements Icon {
     };
 
 }

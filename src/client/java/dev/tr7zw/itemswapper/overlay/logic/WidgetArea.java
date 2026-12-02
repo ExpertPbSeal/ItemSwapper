@@ -12,12 +12,12 @@ public class WidgetArea {
     private int backgroundSizeY;
     private int backgroundTextureSizeX;
     private int backgroundTextureSizeY;
-    private Identifier backgroundTexture;
+    private ResourceLocation backgroundTexture;
     private int mouseBoundsX;
     private int mouseBoundsY;
 
     public WidgetArea(int backgroundSizeX, int backgroundSizeY, int backgroundTextureSizeX, int backgroundTextureSizeY,
-            Identifier backgroundTexture, int mouseBoundsX, int mouseBoundsY) {
+            ResourceLocation backgroundTexture, int mouseBoundsX, int mouseBoundsY) {
         this.backgroundSizeX = backgroundSizeX;
         this.backgroundSizeY = backgroundSizeY;
         this.backgroundTextureSizeX = backgroundTextureSizeX;

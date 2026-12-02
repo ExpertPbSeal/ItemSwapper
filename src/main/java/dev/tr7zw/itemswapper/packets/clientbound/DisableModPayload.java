@@ -15,10 +15,10 @@ import net.minecraft.resources.*;
 public record DisableModPayload(boolean enabled) implements CustomPacketPayloadSupport {
 
     public static final DisableModPayload INSTANCE = new DisableModPayload(false);
-    public static final Identifier ID = McId.create(ItemSwapperBase.MODID, "disable").id();
+    public static final ResourceLocation ID = McId.create(ItemSwapperBase.MODID, "disable").id();
 
     @Override
-    public Identifier id() {
+    public ResourceLocation id() {
         return ID;
     }
 

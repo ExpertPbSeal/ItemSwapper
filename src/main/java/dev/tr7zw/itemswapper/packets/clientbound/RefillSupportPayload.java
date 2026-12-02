@@ -15,10 +15,10 @@ import net.minecraft.resources.*;
 public record RefillSupportPayload(boolean enabled) implements CustomPacketPayloadSupport {
 
     public static final RefillSupportPayload INSTANCE = new RefillSupportPayload(true);
-    public static final Identifier ID = McId.create(ItemSwapperBase.MODID, "enablerefill").id();
+    public static final ResourceLocation ID = McId.create(ItemSwapperBase.MODID, "enablerefill").id();
 
     @Override
-    public Identifier id() {
+    public ResourceLocation id() {
         return ID;
     }
 

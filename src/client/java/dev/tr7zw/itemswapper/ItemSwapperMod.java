@@ -39,12 +39,12 @@ public class ItemSwapperMod extends ItemSwapperSharedMod implements ClientModIni
 
         //? if < 26.0 {
 
-        /*FabricLoader.getInstance().getModContainer("midnightcontrols").ifPresent(mod -> {
+        FabricLoader.getInstance().getModContainer("midnightcontrols").ifPresent(mod -> {
             ItemSwapperBase.LOGGER.info("Adding MidnightControls support!");
             eu.midnightdust.midnightcontrols.client.compat.MidnightControlsCompat.HANDLERS
                     .add(new dev.tr7zw.itemswapper.compat.MidnightControllsSupport());
         });
-        *///? }
+        //? }
 
         FabricLoader.getInstance().getModContainer("vivecraft").ifPresent(mod -> {
             ItemSwapperBase.LOGGER.info("Adding ViveCraft support...");

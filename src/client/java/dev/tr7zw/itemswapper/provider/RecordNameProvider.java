@@ -39,25 +39,25 @@ public class RecordNameProvider implements NameProvider {
     public Component getDisplayName(ItemStack item) {
         //? if >= 1.21.2 {
 
-        JukeboxPlayable data = item.getComponents().get(DataComponents.JUKEBOX_PLAYABLE);
+        /*JukeboxPlayable data = item.getComponents().get(DataComponents.JUKEBOX_PLAYABLE);
         //? if >= 26.1 {
-
-        Optional<Holder<JukeboxSong>> holder = Optional.ofNullable(data.song());
-        //? } else {
-
-        /*Optional<Holder<JukeboxSong>> holder = data.song().unwrap(Minecraft.getInstance().level.registryAccess());
-         *///? }
+        
+        /^Optional<Holder<JukeboxSong>> holder = Optional.ofNullable(data.song());
+        ^///? } else {
+        
+        Optional<Holder<JukeboxSong>> holder = data.song().unwrap(Minecraft.getInstance().level.registryAccess());
+         //? }
         if (holder.isPresent()) {
             MutableComponent mutableComponent = ((JukeboxSong) holder.get().value()).description().copy();
             ComponentUtils.mergeStyles(mutableComponent, Style.EMPTY.withColor(ChatFormatting.GRAY));
             return mutableComponent;
         }
-
+        
         return item.getStyledHoverName();
-        //? } else {
+        *///? } else {
 
-        /*return dev.tr7zw.transition.mc.ComponentProvider.translatable(item.getItem().getDescriptionId() + ".desc");
-        *///? }
+        return dev.tr7zw.transition.mc.ComponentProvider.translatable(item.getItem().getDescriptionId() + ".desc");
+        //? }
     }
 
 }

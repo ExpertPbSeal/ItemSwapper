@@ -12,10 +12,10 @@ public record RequestAnyItemPayload(Item item, EmptySlotPayload emptySlotPayload
         implements CustomPacketPayloadSupport {
 
     public static final RequestAnyItemPayload INSTANCE = new RequestAnyItemPayload(Items.AIR, null);
-    public static final Identifier ID = McId.create(ItemSwapperBase.MODID, "request_any_item").id();
+    public static final ResourceLocation ID = McId.create(ItemSwapperBase.MODID, "request_any_item").id();
 
     @Override
-    public Identifier id() {
+    public ResourceLocation id() {
         return ID;
     }
 

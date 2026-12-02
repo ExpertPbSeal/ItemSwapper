@@ -23,7 +23,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class ContainerWidget extends ItemGridWidget {
 
-    private static final Identifier BACKGROUND_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation BACKGROUND_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inventory.png");
 
     private static final ClientProviderManager providerManager = ItemSwapperSharedMod.instance

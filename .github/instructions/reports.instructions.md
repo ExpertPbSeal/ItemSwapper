@@ -1,6 +1,7 @@
 ---
+
 applyTo: 'agentspace/reports/**/*.md'
----
+-------------------------------------
 
 # Reports
 
@@ -12,3 +13,4 @@ applyTo: 'agentspace/reports/**/*.md'
 - No duplication of rules the agent runtime already enforces, such as formatting or patch channels.
 - Keep a report under 200 lines; move raw data to `agentspace/temp/` and link it.
 - `project-map.md` is a cache entry: it carries `generated`, `verified` and `fingerprint` instead of a date prefix.
+

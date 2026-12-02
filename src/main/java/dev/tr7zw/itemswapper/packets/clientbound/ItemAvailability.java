@@ -12,10 +12,10 @@ import java.util.*;
 public record ItemAvailability(List<RemoteItem> items) implements CustomPacketPayloadSupport {
 
     public static final ItemAvailability INSTANCE = new ItemAvailability(Collections.emptyList());
-    public static final Identifier ID = McId.create(ItemSwapperBase.MODID, "item_availability").id();
+    public static final ResourceLocation ID = McId.create(ItemSwapperBase.MODID, "item_availability").id();
 
     @Override
-    public Identifier id() {
+    public ResourceLocation id() {
         return ID;
     }
 

@@ -29,11 +29,11 @@ public record AvailableSlot(int inventory, int slot, ItemStack item, AtomicInteg
      * @param item      The item used for rendering/reference
      */
     public AvailableSlot(int inventory, int slot, ItemStack item) {
-        this(inventory, slot, item, new AtomicInteger(item.count()), null);
+        this(inventory, slot, item, new AtomicInteger(item.getCount()), null);
     }
 
     public AvailableSlot(RemoteItem remoteItem) {
-        this(-2, remoteItem.slot(), remoteItem.itemStack(), new AtomicInteger(remoteItem.count()), remoteItem);
+        this(-2, remoteItem.slot(), remoteItem.itemStack(), new AtomicInteger(remoteItem.getCount()), remoteItem);
     }
 
     @Override

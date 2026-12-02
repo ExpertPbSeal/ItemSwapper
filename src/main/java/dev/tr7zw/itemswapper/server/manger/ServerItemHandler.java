@@ -78,7 +78,7 @@ public class ServerItemHandler {
 
     private Integer storeToItem(ServerPlayer player, ItemStack slotItem, Set<Item> targetTypes) {
         List<RemoteItem> fittinSlots = providerManager.findRemoteItems(player, targetTypes);
-        int amount = slotItem.count();
+        int amount = slotItem.getCount();
         for (RemoteItem remoteItem : fittinSlots) {
             int inserted = providerManager.insertItem(player, remoteItem, slotItem);
             slotItem.shrink(inserted);
@@ -100,17 +100,17 @@ public class ServerItemHandler {
             if (target == null || target.isEmpty()) {
                 return;
             }
-            int space = target.getMaxStackSize() - target.count();
+            int space = target.getMaxStackSize() - target.getCount();
             if (space <= 0) {
                 // nothing to do
                 return;
             }
             var remoteItems = providerManager.findRemoteItems(player, Collections.singleton(target.getItem()));
             for (RemoteItem remoteItem : remoteItems) {
-                if (remoteItem.count() <= 0) {
+                if (remoteItem.getCount() <= 0) {
                     continue;
                 }
-                int toTake = Math.min(space, remoteItem.count());
+                int toTake = Math.min(space, remoteItem.getCount());
                 int taken = providerManager.takeFromSlot(player, remoteItem, toTake);
                 if (taken > 0) {
                     target.grow(taken);

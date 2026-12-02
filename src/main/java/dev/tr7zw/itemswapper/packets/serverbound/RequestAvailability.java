@@ -11,10 +11,10 @@ import net.minecraft.world.item.*;
 public record RequestAvailability(ItemListing itemListing) implements CustomPacketPayloadSupport {
 
     public static final RequestAvailability INSTANCE = new RequestAvailability(ItemListing.of(Items.AIR));
-    public static final Identifier ID = McId.create(ItemSwapperBase.MODID, "request_availability").id();
+    public static final ResourceLocation ID = McId.create(ItemSwapperBase.MODID, "request_availability").id();
 
     @Override
-    public Identifier id() {
+    public ResourceLocation id() {
         return ID;
     }
 

@@ -1,12 +1,12 @@
 {
-  "version": 1,
-  "hooks": {
-    "preToolUse": [
-      {
-        "type": "command",
-        "command": "python .github/hooks/guard_root_artifacts.py",
-        "timeoutSec": 10
-      }
-    ]
-  }
+    "version": 1,
+    "hooks": {
+        "preToolUse": [
+            {
+                "type": "command",
+                "command": "python .github/hooks/guard_root_artifacts.py",
+                "timeoutSec": 10
+            }
+        ]
+    }
 }

@@ -18,18 +18,18 @@ public abstract class ItemSwapperUIAbstractInput extends Screen implements ItemS
 
     //? if >= 1.21.6 {
 
-    //? if < 26.1 {
-
-    /*@Override
-    *///? }
-    protected void renderBlurredBackground(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics) {
+    /*//? if < 26.1 {
+    
+    @Override
+    //? }
+    protected void renderBlurredBackground(net.minecraft.client.gui.GuiGraphics guiGraphics) {
         // No blur
     }
-    //? }
+    *///? }
 
     //? if >= 1.21.10 {
 
-    @Override
+    /*@Override
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent mouseButtonEvent, boolean bl) {
         if (mouseButtonEvent.buttonInfo().button() == 0) {
             ItemSwapperSharedMod.instance.getClientUiManager().onPrimaryClick(this, false);
@@ -38,12 +38,12 @@ public abstract class ItemSwapperUIAbstractInput extends Screen implements ItemS
         }
         return true;
     }
-    //? }
+    *///? }
 
     //? if < 1.21.10 {
 
-    /*@Override
-    *///? }
+    @Override
+    //? }
     public boolean mouseClicked(double d, double e, int i) {
         if (i == 0) {
             ItemSwapperSharedMod.instance.getClientUiManager().onPrimaryClick(this, false);
@@ -75,8 +75,8 @@ public abstract class ItemSwapperUIAbstractInput extends Screen implements ItemS
         return true;
     }
     //? } else {
-    /*
-    @Override
+
+    /*@Override
     public boolean mouseScrolled(double d, double e, double f) {
         onScroll(f);
         return true;

@@ -17,10 +17,10 @@ import net.minecraft.resources.*;
 
 public class ShortcutListWidget extends ItemGridWidget {
 
-    private final Identifier parentId;
+    private final ResourceLocation parentId;
     private final List<Shortcut> list;
 
-    public ShortcutListWidget(Identifier parentId, List<Shortcut> list, int x, int y) {
+    public ShortcutListWidget(ResourceLocation parentId, List<Shortcut> list, int x, int y) {
         super(x, y);
         this.parentId = parentId;
         this.list = list.stream().filter(Shortcut::isVisible).toList();
@@ -51,8 +51,8 @@ public class ShortcutListWidget extends ItemGridWidget {
         } else if (icon instanceof TextureIcon texture) {
             //? if < 1.21.6 {
 
-            /*graphics.getPose().translate(0, 0, RenderHelper.LAYERS_ITEM);
-            *///? }
+            graphics.getPose().translate(0, 0, RenderHelper.LAYERS_ITEM);
+            //? }
             graphics.blit(texture.texture(), x - 1, y, 0, 0, 24, 24, 24, 24);
         }
     }
@@ -96,15 +96,15 @@ public class ShortcutListWidget extends ItemGridWidget {
         if (shortcut.getHoverText() != null) {
             //? if < 1.21.6 {
 
-            /*graphics.getPose().pushPose();
+            graphics.getPose().pushPose();
             graphics.getPose().translate(0, 0, RenderHelper.LAYERS_TOOLTIP);
-            *///? }
+            //? }
             graphics.renderTooltip(minecraft.font, minecraft.font.split(shortcut.getHoverText(), 170), (int) x,
                     (int) y);
             //? if < 1.21.6 {
 
-            /*graphics.getPose().popPose();
-            *///? }
+            graphics.getPose().popPose();
+            //? }
         }
     }
 

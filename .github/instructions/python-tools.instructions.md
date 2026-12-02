@@ -1,6 +1,7 @@
 ---
+
 applyTo: 'tools/**/*.py'
----
+------------------------
 
 # Python check scripts
 
@@ -12,3 +13,4 @@ applyTo: 'tools/**/*.py'
 - Keep network probing out of check scripts; a separate probe script may use `urllib` with a timeout.
 - Prefer the standard library; document any third-party import in the module docstring.
 - The module docstring states the invariant the script checks and its inputs.
+

@@ -21,16 +21,16 @@ public class ShulkerHelper {
 
     //? if >= 26.2 {
 
-    private static Set<Item> shulkers = Stream
+    /*private static Set<Item> shulkers = Stream
             .concat(Stream.of(Items.SHULKER_BOX), Items.DYED_SHULKER_BOX.asList().stream()).collect(Collectors.toSet());
-    //? } else {
+    *///? } else {
 
-    /*private static Set<Item> shulkers = Sets.newHashSet(Items.SHULKER_BOX, Items.BLACK_SHULKER_BOX,
+    private static Set<Item> shulkers = Sets.newHashSet(Items.SHULKER_BOX, Items.BLACK_SHULKER_BOX,
             Items.BLUE_SHULKER_BOX, Items.BROWN_SHULKER_BOX, Items.CYAN_SHULKER_BOX, Items.GRAY_SHULKER_BOX,
             Items.GREEN_SHULKER_BOX, Items.LIGHT_BLUE_SHULKER_BOX, Items.LIGHT_GRAY_SHULKER_BOX, Items.LIME_SHULKER_BOX,
             Items.MAGENTA_SHULKER_BOX, Items.ORANGE_SHULKER_BOX, Items.PINK_SHULKER_BOX, Items.PURPLE_SHULKER_BOX,
             Items.RED_SHULKER_BOX, Items.WHITE_SHULKER_BOX, Items.YELLOW_SHULKER_BOX);
-    *///? }
+    //? }
 
     public static NonNullList<ItemStack> getItems(ItemStack shulker) {
         if (!shulkers.contains(shulker.getItem())) {
@@ -50,15 +50,15 @@ public class ShulkerHelper {
             NonNullList<ItemStack> list = NonNullList.create();
             //? if >= 26.3 {
 
-            list.addAll(shulker.get(net.minecraft.core.component.DataComponents.CONTAINER).itemCopies().toList());
-            //? } else if >= 26.1 {
-            /*
-            list.addAll(
+            /*list.addAll(shulker.get(net.minecraft.core.component.DataComponents.CONTAINER).itemCopies().toList());
+            *///? } else if >= 26.1 {
+
+            /*list.addAll(
                     shulker.get(net.minecraft.core.component.DataComponents.CONTAINER).allItemsCopyStream().toList());
             *///? } else {
 
-            /*list.addAll(shulker.get(net.minecraft.core.component.DataComponents.CONTAINER).stream().toList());
-            *///? }
+            list.addAll(shulker.get(net.minecraft.core.component.DataComponents.CONTAINER).stream().toList());
+            //? }
             return list;
         }
         //? }

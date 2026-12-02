@@ -37,15 +37,15 @@ public final class ItemUtil {
     public static void swapWithSlot(int hudSlot) {
         //? if >= 26.1 {
 
-        minecraft.gameMode.handleContainerInput(minecraft.player.inventoryMenu.containerId, hudSlot,
+        /*minecraft.gameMode.handleContainerInput(minecraft.player.inventoryMenu.containerId, hudSlot,
                 InventoryUtil.getSelectedId(minecraft.player.getInventory()),
                 net.minecraft.world.inventory.ContainerInput.SWAP, minecraft.player);
-        //? } else {
+        *///? } else {
 
-        /*minecraft.gameMode.handleInventoryMouseClick(minecraft.player.inventoryMenu.containerId, hudSlot,
+        minecraft.gameMode.handleInventoryMouseClick(minecraft.player.inventoryMenu.containerId, hudSlot,
                 InventoryUtil.getSelectedId(minecraft.player.getInventory()),
                 net.minecraft.world.inventory.ClickType.SWAP, minecraft.player);
-        *///? }
+        //? }
     }
 
 }

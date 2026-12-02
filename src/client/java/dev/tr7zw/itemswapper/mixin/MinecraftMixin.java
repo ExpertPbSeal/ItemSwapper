@@ -62,11 +62,11 @@ public class MinecraftMixin {
 
     //? if >= 26.1 {
 
-    @Inject(method = "pickBlockOrEntity", at = @At("HEAD"), cancellable = true)
-    //? } else {
+    /*@Inject(method = "pickBlockOrEntity", at = @At("HEAD"), cancellable = true)
+    *///? } else {
 
-    /*@Inject(method = "pickBlock", at = @At("HEAD"), cancellable = true)
-    *///? }
+    @Inject(method = "pickBlock", at = @At("HEAD"), cancellable = true)
+    //? }
     private void pickBlock(CallbackInfo ci) {
         if (GeneralUtil.getScreen() instanceof ItemSwapperUI) {
             ci.cancel();
@@ -82,7 +82,7 @@ public class MinecraftMixin {
 
     //? if >= 1.21.4 {
 
-    @Unique
+    /*@Unique
     private ItemStack getHitResultStack(HitResult hitResult, boolean ctrl) {
         if (hitResult == null)
             return ItemStack.EMPTY;
@@ -115,33 +115,33 @@ public class MinecraftMixin {
         default -> ItemStack.EMPTY;
         };
     }
-
+    
     //? if >= 26.1 {
-
-    @Inject(method = "pickBlockOrEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;hasControlDown()Z", shift = At.Shift.AFTER), cancellable = true)
-    //? } else if >= 1.21.10 {
-
-    /*@Inject(method = "pickBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;hasControlDown()Z", shift = At.Shift.AFTER), cancellable = true)
-    *///? } else {
-
-    /*@Inject(method = "pickBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;hasControlDown()Z", shift = At.Shift.AFTER), cancellable = true)
-    *///? }
+    
+    /^@Inject(method = "pickBlockOrEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;hasControlDown()Z", shift = At.Shift.AFTER), cancellable = true)
+    ^///? } else if >= 1.21.10 {
+    
+    /^@Inject(method = "pickBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;hasControlDown()Z", shift = At.Shift.AFTER), cancellable = true)
+    ^///? } else {
+    
+    @Inject(method = "pickBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;hasControlDown()Z", shift = At.Shift.AFTER), cancellable = true)
+    //? }
     private void pickBlockShulkerSupport(CallbackInfo ci) {
         boolean creative = player.getAbilities().instabuild;
         //? if >= 1.21.10 {
-
-        boolean controlDown = this.hasControlDown();
-        //? } else {
-
-        /*boolean controlDown = Screen.hasControlDown();
-        *///? }
+    
+        /^boolean controlDown = this.hasControlDown();
+        ^///? } else {
+    
+        boolean controlDown = Screen.hasControlDown();
+        //? }
         ItemStack stack = getHitResultStack(this.hitResult, controlDown);
-        //? } else {
+        *///? } else {
 
-        /*@Inject(method = "pickBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;findSlotMatchingItem(Lnet/minecraft/world/item/ItemStack;)I", shift = At.Shift.AFTER), cancellable = true, locals = LocalCapture.CAPTURE_FAILHARD)
-        private void pickBlockShulkerSupport(CallbackInfo ci, boolean creative, BlockEntity blockEntity, ItemStack stack,
+    @Inject(method = "pickBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;findSlotMatchingItem(Lnet/minecraft/world/item/ItemStack;)I", shift = At.Shift.AFTER), cancellable = true, locals = LocalCapture.CAPTURE_FAILHARD)
+    private void pickBlockShulkerSupport(CallbackInfo ci, boolean creative, BlockEntity blockEntity, ItemStack stack,
             Type type) {
-        *///? }
+        //? }
         if (creative) {
             return;
         }
@@ -170,10 +170,10 @@ public class MinecraftMixin {
 
     //? if >= 1.21.10 {
 
-    @Shadow
+    /*@Shadow
     public boolean hasControlDown() {
         return false;
     }
-    //? }
+    *///? }
 
 }

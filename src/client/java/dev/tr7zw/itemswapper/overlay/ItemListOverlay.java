@@ -29,25 +29,26 @@ import net.minecraft.world.item.ItemStack;
 
 //? if >= 1.20.0 {
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 //? } else {
-/*
-import com.mojang.blaze3d.vertex.PoseStack;
+
+/*import com.mojang.blaze3d.vertex.PoseStack;
 *///? }
 
 public class ItemListOverlay extends ItemSwapperUIAbstractInput {
-    private static final Identifier SELECTION_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation SELECTION_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/selection.png");
-    private static final Identifier BOTTOM_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation BOTTOM_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/list_bottom_slot.png");
-    private static final Identifier MIDDLE_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation MIDDLE_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/list_middle_slot.png");
-    private static final Identifier TOP_LOCATION = getResourceLocation("itemswapper", "textures/gui/list_top_slot.png");
-    private static final Identifier SINGLE_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation TOP_LOCATION = getResourceLocation("itemswapper",
+            "textures/gui/list_top_slot.png");
+    private static final ResourceLocation SINGLE_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/list_single_slot.png");
-    private static final Identifier MIDDLE_TOP_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation MIDDLE_TOP_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/list_middle_continue_top_slot.png");
-    private static final Identifier MIDDLE_BOTTOM_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation MIDDLE_BOTTOM_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/list_middle_continue_bottom_slot.png");
 
     private static final double entrySize = 33;
@@ -72,32 +73,32 @@ public class ItemListOverlay extends ItemSwapperUIAbstractInput {
     @Override
     //? if >= 26.1 {
 
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
+    /*public void extractRenderState(GuiGraphics graphics, int mouseX, int mouseY, float f) {
         RenderContext renderContext = new RenderContext(graphics);
-        //? } else if >= 1.20.0 {
+        *///? } else if >= 1.20.0 {
 
-        /*public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float f) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float f) {
         RenderContext renderContext = new RenderContext(graphics);
-        *///? } else {
-        /*
-            public void render(PoseStack pose, int mouseX, int mouseY, float f) {
+        //? } else {
+
+        /*public void render(PoseStack pose, int mouseX, int mouseY, float f) {
         RenderContext renderContext = new RenderContext(this, pose);
         *///? }
            //        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
            //? if < 1.21.6 {
 
-        /*com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        *///? }
-           //? if >= 1.21.5 {
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        //? }
+        //? if >= 1.21.5 {
 
-        //? } else if >= 1.21.2 {
+        /**///? } else if >= 1.21.2 {
 
         /*com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.CoreShaders.POSITION_TEX);
         *///? } else {
 
-        /*com.mojang.blaze3d.systems.RenderSystem
+        com.mojang.blaze3d.systems.RenderSystem
                 .setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexShader);
-        *///? }
+        //? }
         List<Runnable> itemRenderList = new ArrayList<>();
         List<Runnable> lateRenderList = new ArrayList<>();
         int limit = Math.max(5, (minecraft.getWindow().getGuiScaledHeight() - yOffset) / slotSize / 2);
@@ -110,7 +111,7 @@ public class ItemListOverlay extends ItemSwapperUIAbstractInput {
             boolean endBottom = i == 0;
             boolean midBottom = i == start;
             boolean midTop = i == start + limit - 1;
-            Identifier background = MIDDLE_LOCATION;
+            ResourceLocation background = MIDDLE_LOCATION;
             if (endTop && endBottom) {
                 background = SINGLE_LOCATION;
             } else if (endBottom) {
@@ -196,7 +197,7 @@ public class ItemListOverlay extends ItemSwapperUIAbstractInput {
         return false;
     }
 
-    private void renderEntry(RenderContext graphics, Identifier background, int id, int x, int y,
+    private void renderEntry(RenderContext graphics, ResourceLocation background, int id, int x, int y,
             List<Runnable> itemRenderList, List<Runnable> lateRenderList) {
         graphics.blit(background, x, y, 0, 0, 24, 24, 24, 24);
         // dummy item code
@@ -205,27 +206,27 @@ public class ItemListOverlay extends ItemSwapperUIAbstractInput {
             lateRenderList.add(() -> {
                 //? if < 1.21.6 {
 
-                /*graphics.getPose().pushPose();
+                graphics.getPose().pushPose();
                 graphics.getPose().translate(0, 0, dev.tr7zw.itemswapper.util.RenderHelper.LAYERS_SELECTION);
-                *///? }
+                //? }
                 graphics.blit(SELECTION_LOCATION, x, y, 0, 0, 24, 24, 24, 24);
                 //? if < 1.21.6 {
 
-                /*graphics.getPose().popPose();
-                *///? }
+                graphics.getPose().popPose();
+                //? }
             });
         }
         lateRenderList.add(() -> {
             //? if < 1.21.6 {
 
-            /*graphics.getPose().pushPose();
+            graphics.getPose().pushPose();
             graphics.getPose().translate(0, 0, dev.tr7zw.itemswapper.util.RenderHelper.LAYERS_ITEM);
-            *///? }
+            //? }
             renderSlot(graphics, x + 4, y + 4, minecraft.player, slot.item(), 1);
             //? if < 1.21.6 {
 
-            /*graphics.getPose().popPose();
-            *///? }
+            graphics.getPose().popPose();
+            //? }
             var name = ItemSwapperSharedMod.instance.getItemManager().getDisplayname(slot.item());
             if (selectedEntry != id && name instanceof MutableComponent mutName) {
                 mutName.withStyle(ChatFormatting.GRAY);
@@ -239,14 +240,14 @@ public class ItemListOverlay extends ItemSwapperUIAbstractInput {
             graphics.renderItem(arg, arg2, x, y, k);
             //? if >= 1.21.5 {
 
-            //? } else if >= 1.21.2 {
+            /**///? } else if >= 1.21.2 {
 
             /*com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.CoreShaders.POSITION_COLOR);
             *///? } else {
 
-            /*com.mojang.blaze3d.systems.RenderSystem
+            com.mojang.blaze3d.systems.RenderSystem
                     .setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
-            *///? }
+            //? }
             graphics.renderItemDecorations(this.minecraft.font, arg2, x, y);
         }
     }

@@ -50,9 +50,9 @@ public abstract class ItemSwapperSharedMod extends ItemSwapperBase {
 
         //? if < 1.21.2 {
 
-        /*clientProviderManager
+        clientProviderManager
                 .registerNameProvider(new dev.tr7zw.itemswapper.provider.SmithingTemplateItemNameProvider());
-        *///? }
+        //? }
     }
 
     public void clientTick() {

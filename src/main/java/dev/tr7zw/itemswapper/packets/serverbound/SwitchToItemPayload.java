@@ -10,10 +10,10 @@ import net.minecraft.resources.*;
 public record SwitchToItemPayload(int inventorySlot, RemoteItem remoteItem) implements CustomPacketPayloadSupport {
 
     public static final SwitchToItemPayload INSTANCE = new SwitchToItemPayload(0, null);
-    public static final Identifier ID = McId.create(ItemSwapperBase.MODID, "switch_item").id();
+    public static final ResourceLocation ID = McId.create(ItemSwapperBase.MODID, "switch_item").id();
 
     @Override
-    public Identifier id() {
+    public ResourceLocation id() {
         return ID;
     }
 

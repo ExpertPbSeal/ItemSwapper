@@ -17,11 +17,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-public record LinkShortcut(Identifier nextId, Component displayName, Item displayIcon) implements Shortcut {
+public record LinkShortcut(ResourceLocation nextId, Component displayName, Item displayIcon) implements Shortcut {
 
     private final static ItemGroupManager manager = ItemSwapperSharedMod.instance.getItemGroupManager();
 
-    public LinkShortcut(Identifier nextId) {
+    public LinkShortcut(ResourceLocation nextId) {
         this(nextId, null, null);
     }
 

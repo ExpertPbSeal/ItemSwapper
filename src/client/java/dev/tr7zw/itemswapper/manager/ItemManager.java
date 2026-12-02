@@ -82,7 +82,7 @@ public class ItemManager {
         List<ItemStack> items = InventoryUtil.getNonEquipmentItems(Minecraft.getInstance().player.getInventory());
         for (int i = 0; i < items.size(); i++) {
             ItemStack item = items.get(i);
-            int space = item.getMaxStackSize() - item.count();
+            int space = item.getMaxStackSize() - item.getCount();
             if (space > 0) {
                 ClientNetworkUtil.sendPacket(new RefillItemPayload(i));
             }

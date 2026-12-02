@@ -4,9 +4,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.*;
 import net.minecraft.world.item.Item;
 
-public record ItemEntry(Item item, Identifier link, Component nameOverwride, boolean actAsLink) {
+public record ItemEntry(Item item, ResourceLocation link, Component nameOverwride, boolean actAsLink) {
 
-    public ItemEntry(Item item, Identifier link) {
+    public ItemEntry(Item item, ResourceLocation link) {
         this(item, link, null, false);
     }
 
@@ -14,7 +14,7 @@ public record ItemEntry(Item item, Identifier link, Component nameOverwride, boo
         return item;
     }
 
-    public Identifier getLink() {
+    public ResourceLocation getLink() {
         return link;
     }
 

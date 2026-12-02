@@ -6,8 +6,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.*;
 import net.minecraft.world.item.Item;
 
-public record ItemList(Identifier id, Component displayName, Item icon, Item[] items, Set<Item> openOnlyItems,
-        Set<Item> ignoreItems, boolean disableAutoLink, Identifier link, List<Shortcut> shortcuts,
+public record ItemList(ResourceLocation id, Component displayName, Item icon, Item[] items, Set<Item> openOnlyItems,
+        Set<Item> ignoreItems, boolean disableAutoLink, ResourceLocation link, List<Shortcut> shortcuts,
         boolean paletteList) {
 
     private ItemList(Builder builder) {
@@ -15,7 +15,7 @@ public record ItemList(Identifier id, Component displayName, Item icon, Item[] i
                 builder.disableAutoLink, builder.link, builder.shortcuts, builder.paletteList);
     }
 
-    public Identifier getId() {
+    public ResourceLocation getId() {
         return id;
     }
 
@@ -43,7 +43,7 @@ public record ItemList(Identifier id, Component displayName, Item icon, Item[] i
         return ignoreItems;
     }
 
-    public Identifier getLink() {
+    public ResourceLocation getLink() {
         return link;
     }
 
@@ -60,21 +60,21 @@ public record ItemList(Identifier id, Component displayName, Item icon, Item[] i
     }
 
     public static final class Builder {
-        private Identifier id;
+        private ResourceLocation id;
         private Component displayName;
         private Item icon;
         private Item[] items;
         private Set<Item> openOnlyItems = Collections.emptySet();
         private Set<Item> ignoreItems = Collections.emptySet();
         private boolean disableAutoLink;
-        private Identifier link;
+        private ResourceLocation link;
         private List<Shortcut> shortcuts = Collections.emptyList();
         private boolean paletteList = false;
 
         private Builder() {
         }
 
-        public Builder withId(Identifier id) {
+        public Builder withId(ResourceLocation id) {
             this.id = id;
             return this;
         }
@@ -109,7 +109,7 @@ public record ItemList(Identifier id, Component displayName, Item icon, Item[] i
             return this;
         }
 
-        public Builder withLink(Identifier link) {
+        public Builder withLink(ResourceLocation link) {
             this.link = link;
             return this;
         }
@@ -124,7 +124,7 @@ public record ItemList(Identifier id, Component displayName, Item icon, Item[] i
             return this;
         }
 
-        public Identifier getId() {
+        public ResourceLocation getId() {
             return id;
         }
 

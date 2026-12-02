@@ -1,5 +1,5 @@
 //? if < 26.1 {
-/*package dev.tr7zw.itemswapper.compat;
+package dev.tr7zw.itemswapper.compat;
 
 import dev.tr7zw.itemswapper.config.*;
 import dev.tr7zw.transition.config.*;
@@ -18,9 +18,9 @@ import eu.midnightdust.midnightcontrols.client.controller.PressAction;
 
 import eu.midnightdust.midnightcontrols.client.enums.ButtonState;
 //? } else {
-/^
-import eu.midnightdust.midnightcontrols.client.ButtonState;
-^///? }
+
+/*import eu.midnightdust.midnightcontrols.client.ButtonState;
+*///? }
 import net.minecraft.client.Minecraft;
 
 public class MidnightControllsSupport implements CompatHandler {
@@ -39,8 +39,8 @@ public class MidnightControllsSupport implements CompatHandler {
                 .filter((buttonBinding) -> client.screen == null || client.screen instanceof ItemSwapperUI)
                 //? } else {
 
-                /^.filter((client, buttonBinding) -> client.screen == null || client.screen instanceof ItemSwapperUI)
-                ^///? }
+                /*.filter((client, buttonBinding) -> client.screen == null || client.screen instanceof ItemSwapperUI)
+                *///? }
                 .action(new PressAction() {
 
                     @Override
@@ -59,8 +59,8 @@ public class MidnightControllsSupport implements CompatHandler {
                 .filter((buttonBinding) -> client.screen instanceof ItemSwapperUI)
                 //? } else {
 
-                /^.filter((client, buttonBinding) -> client.screen instanceof ItemSwapperUI)
-                ^///? }
+                /*.filter((client, buttonBinding) -> client.screen instanceof ItemSwapperUI)
+                *///? }
                 .action(new PressAction() {
 
                     @Override
@@ -81,8 +81,8 @@ public class MidnightControllsSupport implements CompatHandler {
                 .filter((buttonBinding) -> client.screen instanceof ItemSwapperUI)
                 //? } else {
 
-                /^.filter((client, buttonBinding) -> client.screen instanceof ItemSwapperUI)
-                ^///? }
+                /*.filter((client, buttonBinding) -> client.screen instanceof ItemSwapperUI)
+                *///? }
                 .action(new PressAction() {
 
                     @Override
@@ -103,8 +103,8 @@ public class MidnightControllsSupport implements CompatHandler {
                 .filter((buttonBinding) -> client.screen instanceof ItemSwapperUI)
                 //? } else {
 
-                /^.filter((client, buttonBinding) -> client.screen instanceof ItemSwapperUI)
-                ^///? }
+                /*.filter((client, buttonBinding) -> client.screen instanceof ItemSwapperUI)
+                *///? }
                 .action(new PressAction() {
 
                     @Override
@@ -125,8 +125,8 @@ public class MidnightControllsSupport implements CompatHandler {
                 .filter((buttonBinding) -> client.screen instanceof ItemSwapperUI)
                 //? } else {
 
-                /^.filter((client, buttonBinding) -> client.screen instanceof ItemSwapperUI)
-                ^///? }
+                /*.filter((client, buttonBinding) -> client.screen instanceof ItemSwapperUI)
+                *///? }
                 .action(new PressAction() {
 
                     @Override
@@ -147,8 +147,8 @@ public class MidnightControllsSupport implements CompatHandler {
                 .filter((buttonBinding) -> client.screen instanceof ItemSwapperUI)
                 //? } else {
 
-                /^.filter((client, buttonBinding) -> client.screen instanceof ItemSwapperUI)
-                ^///? }
+                /*.filter((client, buttonBinding) -> client.screen instanceof ItemSwapperUI)
+                *///? }
                 .action(new PressAction() {
 
                     @Override
@@ -169,4 +169,4 @@ public class MidnightControllsSupport implements CompatHandler {
     }
 
 }
-*///? }
+//? }

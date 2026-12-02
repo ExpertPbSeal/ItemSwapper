@@ -20,7 +20,7 @@ public abstract class ListContainerProvider implements ServerItemContainerProvid
     protected abstract void setContent(ItemStack container, NonNullList<ItemStack> content);
 
     protected boolean isValidContainer(ServerPlayer player, ItemStack container) {
-        return getItemHandlers().contains(container.getItem()) && container.count() == 1;
+        return getItemHandlers().contains(container.getItem()) && container.getCount() == 1;
     }
 
     @Override
@@ -34,7 +34,8 @@ public abstract class ListContainerProvider implements ServerItemContainerProvid
         if (containerItems != null) {
             for (int x = 0; x < containerItems.size(); x++) {
                 if (containerItems.get(x).getItem() == item) {
-                    slots.add(new RemoteItem(getId(), containerItems.get(x), slotId, x, containerItems.get(x).count()));
+                    slots.add(new RemoteItem(getId(), containerItems.get(x), slotId, x,
+                            containerItems.get(x).getCount()));
                     if (limit) {
                         return slots;
                     }
@@ -53,7 +54,7 @@ public abstract class ListContainerProvider implements ServerItemContainerProvid
         NonNullList<RemoteItem> slots = NonNullList.create();
         if (containerItems != null && !containerItems.isEmpty()) {
             for (int x = containerItems.size() - 1; x >= 0; x--) {
-                slots.add(new RemoteItem(getId(), containerItems.get(x), slotId, x, containerItems.get(x).count()));
+                slots.add(new RemoteItem(getId(), containerItems.get(x), slotId, x, containerItems.get(x).getCount()));
             }
         }
         if (slots.size() < getMaxSlots(container)) {
@@ -71,14 +72,14 @@ public abstract class ListContainerProvider implements ServerItemContainerProvid
         }
         NonNullList<ItemStack> containerItems = getContent(container);
         int inserted = 0;
-        int toInsert = itemStack.count();
+        int toInsert = itemStack.getCount();
         if (containerItems != null) {
             // try to insert into existing stack first
             for (int i = 0; i < containerItems.size(); i++) {
                 ItemStack targetStack = containerItems.get(i);
                 if (ServerItemUtil.isSame(targetStack, itemStack)
-                        && targetStack.count() < targetStack.getMaxStackSize()) {
-                    int amountToStore = Math.min(toInsert, targetStack.getMaxStackSize() - targetStack.count());
+                        && targetStack.getCount() < targetStack.getMaxStackSize()) {
+                    int amountToStore = Math.min(toInsert, targetStack.getMaxStackSize() - targetStack.getCount());
                     targetStack.grow(amountToStore);
                     inserted += amountToStore;
                     toInsert -= amountToStore;
@@ -137,9 +138,9 @@ public abstract class ListContainerProvider implements ServerItemContainerProvid
                     }
                 }
                 if (!hasMore && session.isKeepLastItem() && targetStack.getMaxStackSize() > 1
-                        && targetStack.count() != 1) {
+                        && targetStack.getCount() != 1) {
                     // trying to grab the last item you will get it, even with keep last item enabled
-                    removed.setCount(targetStack.count() - 1);
+                    removed.setCount(targetStack.getCount() - 1);
                     targetStack.setCount(1);
                 } else {
                     targetStack.setCount(0);
@@ -160,7 +161,7 @@ public abstract class ListContainerProvider implements ServerItemContainerProvid
         if (containerItems != null) {
             ItemStack targetStack = containerItems.get(remoteItem.id());
             if (targetStack.getItem() == remoteItem.itemStack().getItem()) {
-                int taken = Math.min(toTake, targetStack.count());
+                int taken = Math.min(toTake, targetStack.getCount());
                 targetStack.shrink(taken);
                 setContent(container, containerItems);
                 return taken;

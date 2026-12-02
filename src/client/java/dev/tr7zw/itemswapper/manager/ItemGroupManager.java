@@ -21,9 +21,9 @@ import static dev.tr7zw.transition.mc.GeneralUtil.getResourceLocation;
 public class ItemGroupManager {
 
     private static final ConfigManager<Config> configManager = ConfigHolder.getInstance().getGeneral();
-    private final Map<Identifier, ItemGroup> groupMapping = new HashMap<>();
+    private final Map<ResourceLocation, ItemGroup> groupMapping = new HashMap<>();
     private final Map<Item, List<ItemGroup>> paletteMapping = new HashMap<>();
-    private final Map<Identifier, ItemList> listKeyMapping = new HashMap<>();
+    private final Map<ResourceLocation, ItemList> listKeyMapping = new HashMap<>();
     private final Map<Item, ItemList> listMapping = new HashMap<>();
     private final Map<Item, ItemGroup> lastPicked = new HashMap<>();
 
@@ -173,7 +173,7 @@ public class ItemGroupManager {
         return null;
     }
 
-    public Page getPage(Identifier location) {
+    public Page getPage(ResourceLocation location) {
         if (groupMapping.containsKey(location)) {
             return new ItemGroupPage(groupMapping.get(location));
         } else if (listKeyMapping.containsKey(location)) {

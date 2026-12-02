@@ -17,10 +17,10 @@ import net.minecraft.resources.*;
 public record SwapItemPayload(int inventorySlot, int slot) implements CustomPacketPayloadSupport {
 
     public static final SwapItemPayload INSTANCE = new SwapItemPayload(0, 0);
-    public static final Identifier ID = McId.create(ItemSwapperBase.MODID, "swap").id();
+    public static final ResourceLocation ID = McId.create(ItemSwapperBase.MODID, "swap").id();
 
     @Override
-    public Identifier id() {
+    public ResourceLocation id() {
         return ID;
     }
 
