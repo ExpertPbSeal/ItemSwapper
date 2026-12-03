@@ -123,7 +123,7 @@ extensions.configure<NeoForgeExtension> {
     }
 
     mods {
-        create("itemswappernf") {
+        create("itemswapper") {
             sourceSet(mainSourceSet)
             sourceSet(clientSourceSet)
             sourceSet(versionlessSourceSet)

@@ -205,7 +205,7 @@ public class ItemGroupManager {
         }
 
         ItemSwapperBase.LOGGER.info("Unreachable groups from the main page:");
-        ItemGroup main = groupMapping.get(getResourceLocation("itemswappernf", "v2/main"));
+        ItemGroup main = groupMapping.get(getResourceLocation("itemswapper", "v2/main"));
         if (main != null) {
             List<ItemGroup> unreachable = new ArrayList<>(groupMapping.values());
             traverseGroup(main, unreachable);

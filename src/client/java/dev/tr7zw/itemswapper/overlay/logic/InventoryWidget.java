@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class InventoryWidget extends InventoryAbstractWidget {
 
-    private static final ResourceLocation BACKGROUND_LOCATION = getResourceLocation("itemswappernf",
+    private static final ResourceLocation BACKGROUND_LOCATION = getResourceLocation("itemswapper",
             "textures/gui/inventory.png");
 
     public InventoryWidget(int x, int y) {

@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 
 public record BackShortcut(SwitchItemOverlay overlay) implements Shortcut {
 
-    private static final Icon icon = new TextureIcon(getResourceLocation("itemswappernf", "textures/gui/back.png"),
+    private static final Icon icon = new TextureIcon(getResourceLocation("itemswapper", "textures/gui/back.png"),
             ComponentProvider.translatable("text.itemswapper.back"));
     private static final Component hoverText = ComponentProvider.translatable("text.itemswapper.back.tooltip");
 
