@@ -13,7 +13,6 @@ import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.Copy
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.api.tasks.compile.JavaCompile
-import org.gradle.api.tasks.testing.Test
 import org.gradle.jvm.toolchain.JavaLanguageVersion
 import org.gradle.language.jvm.tasks.ProcessResources
 
@@ -54,8 +53,11 @@ configurations.all {
     resolutionStrategy.cacheDynamicVersionsFor(1, "minutes")
 }
 
+evaluationDependsOn(":XTVersionless")
 val sourceSets = extensions.getByType<org.gradle.api.tasks.SourceSetContainer>()
 val mainSourceSet = sourceSets.named("main").get()
+val versionlessSourceSet = project(":XTVersionless").extensions
+        .getByType<org.gradle.api.tasks.SourceSetContainer>().named("main").get()
 stonecutter.tasks.configureSource(mainSourceSet)
 
 val clientSourceSet = sourceSets.create("client")
@@ -124,12 +126,6 @@ extensions.configure<NeoForgeExtension> {
         create("itemswapper") {
             sourceSet(mainSourceSet)
             sourceSet(clientSourceSet)
-        }
-    }
-
-    project(":XTVersionless").pluginManager.withPlugin("java") {
-        val versionlessSourceSet = project(":XTVersionless").extensions.getByType<SourceSetContainer>().named("main").get()
-        mods.named("itemswapper").configure {
             sourceSet(versionlessSourceSet)
         }
     }
@@ -156,8 +152,6 @@ dependencies {
 
     add("compileOnly", "org.projectlombok:lombok:$lombokVersion")
     add("annotationProcessor", "org.projectlombok:lombok:$lombokVersion")
-    add("testCompileOnly", "org.projectlombok:lombok:$lombokVersion")
-    add("testAnnotationProcessor", "org.projectlombok:lombok:$lombokVersion")
     add("clientCompileOnly", "org.projectlombok:lombok:$lombokVersion")
     add("clientAnnotationProcessor", "org.projectlombok:lombok:$lombokVersion")
 
@@ -248,15 +242,6 @@ sourceSets.forEach {
     val dir = layout.buildDirectory.dir("sourcesSets/${it.name}")
     it.output.setResourcesDir(dir)
     it.java.destinationDirectory.set(dir)
-}
-
-tasks.withType<Test>().configureEach {
-    enabled = false
-}
-tasks.matching {
-    it.name in listOf("compileTestJava", "processTestResources", "testClasses", "check")
-}.configureEach {
-    enabled = false
 }
 
 extensions.configure<BasePluginExtension> {
