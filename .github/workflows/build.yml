@@ -15,12 +15,26 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      # to cache gradle files
+      # take the version from the properties file
+      - name: read gradle version
+        id: gradle
+        run: echo "version=$(sed -n 's/^distributionUrl=.*gradle-\(.*\)-bin\.zip$/\1/p' gradle/wrapper/gradle-wrapper.properties)" >> "$GITHUB_OUTPUT"
+      # to cache gradle files and to provide gradle for wrapper generation
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
+          gradle-version: ${{ steps.gradle.outputs.version }}
           gradle-home-cache-cleanup: true
           dependency-graph: generate-and-submit
+      # generate the jar in an empty directory
+      - name: generate gradle wrapper jar
+        run: |
+          mkdir -p "$RUNNER_TEMP/wrapper"
+          cd "$RUNNER_TEMP/wrapper"
+          gradle wrapper --gradle-version "$VERSION" --distribution-type bin
+          cp gradle/wrapper/gradle-wrapper.jar "$GITHUB_WORKSPACE/gradle/wrapper/gradle-wrapper.jar"
+        env:
+          VERSION: ${{ steps.gradle.outputs.version }}
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
