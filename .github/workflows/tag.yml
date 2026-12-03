@@ -18,17 +18,19 @@ jobs:
       # recreate the ignored gradle wrapper
       - name: bootstrap gradle wrapper
         uses: ./.github/actions/gradle-wrapper-bootstrap
-      - name: Get Release Changelog
-        run: |
-          # Read the event payload to get the changelog and save it to a file
-          changelog=$(jq -r '.release.body' $GITHUB_EVENT_PATH)
-          echo "$changelog" > changelog.md
-          echo "Changelog saved to changelog.md"
+      # - name: Get Release Changelog
+      #   run: |
+      #     # Read the event payload to get the changelog and save it to a file
+      #     changelog=$(jq -r '.release.body' $GITHUB_EVENT_PATH)
+      #     echo "$changelog" > changelog.md
+      #     echo "Changelog saved to changelog.md"
       - name: build
-        run: ./gradlew build publishMods --project-prop build.release=true --info
-        env:
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: ./gradlew build --project-prop build.release=true --info
+        # ===== For Publish only =====
+        # run: ./gradlew build publishMods --project-prop build.release=true --info
+        # env:
+        #   CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        #   MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
