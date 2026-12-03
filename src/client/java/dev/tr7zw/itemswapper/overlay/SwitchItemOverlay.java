@@ -106,7 +106,7 @@ public class SwitchItemOverlay extends ItemSwapperUIAbstractInput {
             shortcutList.add(new OpenInventoryShortcut(this));
         }
         shortcutList.add(new BackShortcut(this));
-        shortcutList.add(new LinkShortcut(getResourceLocation("itemswapper", "v2/main"),
+        shortcutList.add(new LinkShortcut(getResourceLocation("itemswappernf", "v2/main"),
                 ComponentProvider.translatable("text.itemswapper.overview"), null));
     }
 

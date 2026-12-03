@@ -1,0 +1,175 @@
+{
+    "type": "palette",
+    "priority": 50,
+    "displayName": "text.itemswapper.directory.title",
+    "disableAutoLink": true,
+    "icon": "minecraft:book",
+    "items": [
+        {
+            "id": "minecraft:magenta_dye",
+            "name": "text.itemswapper.directory.color_items",
+            "link": "itemswappernf:v2/colored_items/dyes",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:magenta_glazed_terracotta",
+            "name": "text.itemswapper.directory.color_blocks",
+            "link": "itemswappernf:v2/colored_items/terracotta",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:copper_block",
+            "name": "text.itemswapper.directory.copper",
+            "link": "itemswappernf:v2/copper/copper",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:stone",
+            "name": "text.itemswapper.directory.stone",
+            "link": "itemswappernf:v2/stone/stone",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:basalt",
+            "name": "text.itemswapper.directory.depths",
+            "link": "itemswappernf:v2/the_depths/tuff",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:bricks",
+            "name": "text.itemswapper.directory.earthen",
+            "link": "itemswappernf:v2/earthen/bricks",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:chiseled_quartz_block",
+            "name": "text.itemswapper.directory.marble",
+            "link": "itemswappernf:v2/marbled/quartz",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:sandstone",
+            "name": "text.itemswapper.directory.sand",
+            "link": "itemswappernf:v2/sand/sand",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:magma_block",
+            "name": "text.itemswapper.directory.nether",
+            "link": "itemswappernf:v2/the_nether/netherterrain",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:chorus_flower",
+            "name": "text.itemswapper.directory.end",
+            "link": "itemswappernf:v2/the_end/purpur",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:prismarine_bricks",
+            "name": "text.itemswapper.directory.ocean",
+            "link": "itemswappernf:v2/the_oceans/prismarine",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:ice",
+            "name": "text.itemswapper.directory.ice",
+            "link": "itemswappernf:v2/ice/ice",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:oak_log",
+            "name": "text.itemswapper.directory.wood_core",
+            "link": "itemswappernf:v2/wood/oak",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:acacia_log",
+            "name": "text.itemswapper.directory.wood_speciality",
+            "link": "itemswappernf:v2/wood/acacia",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:warped_stem",
+            "name": "text.itemswapper.directory.wood_nether",
+            "link": "itemswappernf:v2/wood/warped",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:pale_oak_log",
+            "name": "text.itemswapper.directory.wood_pale",
+            "link": "itemswappernf:v2/wood/pale_oak",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:melon",
+            "name": "text.itemswapper.directory.nature",
+            "link": "itemswappernf:v2/nature/natural",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:wheat_seeds",
+            "name": "text.itemswapper.directory.seeds",
+            "link": "itemswappernf:v2/growable/seeds",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:diamond",
+            "name": "text.itemswapper.directory.ores",
+            "link": "itemswappernf:v2/precious_materials/ores",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:music_disc_creator",
+            "name": "text.itemswapper.directory.collectables",
+            "link": "itemswappernf:v2/collectables/records",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:spyglass",
+            "name": "text.itemswapper.directory.craftables",
+            "link": "itemswappernf:v2/craftables/devices",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:bone",
+            "name": "text.itemswapper.directory.crafting",
+            "link": "itemswappernf:v2/crafting/mob_drops",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:cooked_chicken",
+            "name": "text.itemswapper.directory.food",
+            "link": "itemswappernf:v2/foods/food",
+            "actAsLink": true
+        },
+        {
+            "id": "minecraft:command_block",
+            "name": "text.itemswapper.directory.creative",
+            "link": "itemswappernf:v2/creative/creative",
+            "actAsLink": true
+        }
+    ],
+    "shortcuts": [
+        {
+            "type": "link",
+            "target": "itemswappernf:v2/technical/directory_technical"
+        },
+        {
+            "type": "link",
+            "target": "itemswappernf:v2/functional/functional"
+        },
+        {
+            "type": "link",
+            "target": "itemswappernf:v2/tools"
+        },
+        {
+            "type": "link",
+            "target": "itemswappernf:v2/weapons"
+        },
+        {
+            "type": "link",
+            "target": "itemswappernf:v2/consumables/consumables"
+        }
+    ]
+}

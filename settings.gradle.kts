@@ -8,10 +8,7 @@ pluginManagement {
     val modPublishVersion = settings.providers.gradleProperty("mod_publish_version").get()
 
     repositories {
-        maven {
-            name = "tr7zw-proxy"
-            url = uri("https://maven.tr7zw.dev/repository/maven-public/")
-        }
+        mavenCentral()
         gradlePluginPortal()
     }
 
@@ -104,4 +101,4 @@ stonecutter {
     }
 }
 
-rootProject.name = "itemswapper"
+rootProject.name = "itemswapper-neoforge"

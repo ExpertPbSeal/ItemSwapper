@@ -35,8 +35,8 @@ public class LitematicaMixin {
             ItemList list = ItemSwapperSharedMod.instance.getItemGroupManager()
                     .getList(mc.player.getMainHandItem().getItem());
 
-            if (list != null && (list.getId().equals(getResourceLocation("itemswapper", "v2/weapons"))
-                    || list.getId().equals(getResourceLocation("itemswapper", "v2/tools")))) {
+            if (list != null && (list.getId().equals(getResourceLocation("itemswappernf", "v2/weapons"))
+                    || list.getId().equals(getResourceLocation("itemswappernf", "v2/tools")))) {
 
                 if (ConfigHolder.getInstance().getGeneral()
                         .getConfig().pickblockOnToolsWeapons == PickBlockMode.PREVENT_ON_TOOL) {

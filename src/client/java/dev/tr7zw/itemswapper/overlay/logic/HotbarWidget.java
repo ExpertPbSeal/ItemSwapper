@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class HotbarWidget extends InventoryAbstractWidget {
 
-    private static final ResourceLocation BACKGROUND_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation BACKGROUND_LOCATION = getResourceLocation("itemswappernf",
             "textures/gui/hotbar.png");
 
     public HotbarWidget(int x, int y) {

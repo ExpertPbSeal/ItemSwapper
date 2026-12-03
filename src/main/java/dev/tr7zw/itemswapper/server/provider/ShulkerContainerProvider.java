@@ -39,7 +39,7 @@ public class ShulkerContainerProvider extends ListContainerProvider {
 
     @Override
     public String getId() {
-        return "itemswapper:shulker";
+        return "itemswappernf:shulker";
     }
 
     @Override

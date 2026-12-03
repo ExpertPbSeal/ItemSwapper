@@ -36,19 +36,19 @@ import net.minecraft.client.gui.GuiGraphics;
 *///? }
 
 public class ItemListOverlay extends ItemSwapperUIAbstractInput {
-    private static final ResourceLocation SELECTION_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation SELECTION_LOCATION = getResourceLocation("itemswappernf",
             "textures/gui/selection.png");
-    private static final ResourceLocation BOTTOM_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation BOTTOM_LOCATION = getResourceLocation("itemswappernf",
             "textures/gui/list_bottom_slot.png");
-    private static final ResourceLocation MIDDLE_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation MIDDLE_LOCATION = getResourceLocation("itemswappernf",
             "textures/gui/list_middle_slot.png");
-    private static final ResourceLocation TOP_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation TOP_LOCATION = getResourceLocation("itemswappernf",
             "textures/gui/list_top_slot.png");
-    private static final ResourceLocation SINGLE_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation SINGLE_LOCATION = getResourceLocation("itemswappernf",
             "textures/gui/list_single_slot.png");
-    private static final ResourceLocation MIDDLE_TOP_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation MIDDLE_TOP_LOCATION = getResourceLocation("itemswappernf",
             "textures/gui/list_middle_continue_top_slot.png");
-    private static final ResourceLocation MIDDLE_BOTTOM_LOCATION = getResourceLocation("itemswapper",
+    private static final ResourceLocation MIDDLE_BOTTOM_LOCATION = getResourceLocation("itemswappernf",
             "textures/gui/list_middle_continue_bottom_slot.png");
 
     private static final double entrySize = 33;

@@ -32,7 +32,7 @@ public class BlockColorShortcut implements Shortcut {
                     .getBlocksByAverageColor(new UnpackedColor[] { ColorUtil.createTetradPalette(color).get(offset) })
                     .get(0).asItem().getDefaultInstance(), displayName);
         } else {
-            icon = new TextureIcon(getResourceLocation("itemswapper", "textures/gui/paint_brush.png"),
+            icon = new TextureIcon(getResourceLocation("itemswappernf", "textures/gui/paint_brush.png"),
                     ComponentProvider.translatable("text.itemswapper.openPalette"));
         }
     }

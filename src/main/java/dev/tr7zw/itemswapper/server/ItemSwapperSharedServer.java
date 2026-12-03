@@ -14,7 +14,7 @@ import java.util.function.Consumer;
 
 public abstract class ItemSwapperSharedServer {
 
-    public static final Logger LOGGER = LogManager.getLogger("ItemSwapper");
+    public static final Logger LOGGER = LogManager.getLogger("ItemSwapper NeoForge");
     public static ItemSwapperSharedServer INSTANCE;
     private final ServerProviderManager providerManager = new ServerProviderManager();
     @Getter

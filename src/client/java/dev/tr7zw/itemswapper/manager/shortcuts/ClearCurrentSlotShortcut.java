@@ -17,7 +17,8 @@ import net.minecraft.world.InteractionHand;
 
 public record ClearCurrentSlotShortcut() implements Shortcut {
 
-    private static final Icon icon = new TextureIcon(getResourceLocation("itemswapper", "textures/gui/clear_slot.png"),
+    private static final Icon icon = new TextureIcon(
+            getResourceLocation("itemswappernf", "textures/gui/clear_slot.png"),
             ComponentProvider.translatable("text.itemswapper.clearSlot"));
 
     private static final Minecraft minecraft = Minecraft.getInstance();

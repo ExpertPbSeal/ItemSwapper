@@ -65,7 +65,7 @@ public class SwapperResourceLoader implements ResourceManagerReloadListener {
 
     private void processEntry(Entry<ResourceLocation, JsonElement> entry) {
         try {
-            if (!entry.getKey().getNamespace().equals("itemswapper")) {
+            if (!entry.getKey().getNamespace().equals("itemswappernf")) {
                 return;
             }
             if (entry.getKey().getPath().startsWith("wheel_combined/")) {

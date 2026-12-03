@@ -26,7 +26,7 @@ plugins {
 
 apply(plugin = "eclipse")
 apply(plugin = "com.gradleup.shadow")
-apply(plugin = "me.modmuss50.mod-publish-plugin")
+// apply(plugin = "me.modmuss50.mod-publish-plugin")
 apply(plugin = "com.diffplug.spotless")
 apply(plugin = "net.neoforged.moddev")
 
@@ -123,7 +123,7 @@ extensions.configure<NeoForgeExtension> {
     }
 
     mods {
-        create("itemswapper") {
+        create("itemswappernf") {
             sourceSet(mainSourceSet)
             sourceSet(clientSourceSet)
             sourceSet(versionlessSourceSet)
@@ -213,15 +213,15 @@ val replaceProperties = linkedMapOf<String, Any>(
     "minecraft_version_range_neoforge" to property("minecraft_dependency").toString(),
     "loader_version_range_neoforge" to property("loader_version_range_neoforge").toString(),
     "neo_version_range" to property("neo_version_range").toString(),
-    "description" to "Proof of concept mod to for a different system to swap items in the inventory.",
-    "homepage_url" to "https://modrinth.com/plugin/itemswapper",
-    "sources_url" to "https://github.com/tr7zw/ItemSwapper",
-    "issues_url" to "https://github.com/tr7zw/ItemSwapper/issues",
-    "license_name" to "tr7zw Protective License",
-    "mod_id" to "itemswapper",
-    "mod_name" to "ItemSwapper",
-    "version" to "1.0.0-beta.3$versionMetadata",
-    "mod_author" to "tr7zw",
+    "description" to "Proof of concept mod to for a different system to swap items in the inventory.\nPort from original Fabric 1.21.1.",
+    "homepage_url" to "https://github.com/ExpertPbSeal/ItemSwapper",
+    "sources_url" to "https://github.com/ExpertPbSeal/ItemSwapper",
+    "issues_url" to "https://github.com/ExpertPbSeal/ItemSwapper/issues",
+    "license_name" to "LGPL-3.0",
+    "mod_id" to rootProject.property("modid").toString(),
+    "mod_name" to rootProject.property("mod_name").toString(),
+    "version" to "${rootProject.property("mod_version")}$versionMetadata",
+    "mod_author" to rootProject.property("author").toString(),
 )
 
 tasks.named<ProcessResources>("processResources") {
@@ -277,68 +277,68 @@ extensions.configure<JavaPluginExtension> {
 val publicationTaskName = if (tasks.names.contains("reobfJar")) "reobfJar" else "jar"
 
 extensions.configure<PublishingExtension> {
-    publications {
-        create<MavenPublication>("mavenJava") {
-            groupId = project.group.toString()
-            artifactId = "ItemSwapper"
-            version = "${rootProject.property("mod_version")}-${mcVersion.split("-")[0]}-$modBrand-SNAPSHOT"
-            artifact(tasks.named(publicationTaskName)) {
-                extension = "jar"
-                builtBy(tasks.named("shadowJar"))
-            }
-        }
-    }
-    repositories {
-        maven {
-            name = "NexusSnapshots"
-            url = uri("https://maven.tr7zw.dev/repository/maven-snapshots/")
-            credentials {
-                username = if (hasProperty("nexusUsername")) property("nexusUsername").toString() else System.getenv("NEXUS_USERNAME")
-                password = if (hasProperty("nexusPassword")) property("nexusPassword").toString() else System.getenv("NEXUS_PASSWORD")
-            }
-        }
-    }
+    // publications {
+    //     create<MavenPublication>("mavenJava") {
+    //         groupId = project.group.toString()
+    //         artifactId = "ItemSwapperNeoForge"
+    //         version = "${rootProject.property("mod_version")}-${mcVersion.split("-")[0]}-$modBrand-SNAPSHOT"
+    //         artifact(tasks.named(publicationTaskName)) {
+    //             extension = "jar"
+    //             builtBy(tasks.named("shadowJar"))
+    //         }
+    //     }
+    // }
+    // repositories {
+    //     maven {
+    //         name = "NexusSnapshots"
+    //         url = uri("https://maven.tr7zw.dev/repository/maven-snapshots/")
+    //         credentials {
+    //             username = if (hasProperty("nexusUsername")) property("nexusUsername").toString() else System.getenv("NEXUS_USERNAME")
+    //             password = if (hasProperty("nexusPassword")) property("nexusPassword").toString() else System.getenv("NEXUS_PASSWORD")
+    //         }
+    //     }
+    // }
 }
 
-extensions.configure<ModPublishExtension> {
-    file.set(tasks.named<Jar>(publicationTaskName).flatMap { it.archiveFile })
-    changelog.set(
-        if (rootProject.file("changelog.md").exists()) {
-            rootProject.file("changelog.md").readText()
-        } else {
-            "Allan, please add details! (tr messed up the changelog)"
-        },
-    )
-    version.set(rootProject.property("mod_version").toString())
-    type.set(STABLE)
-    displayName.set("${rootProject.property("mod_version")}-$mcVersion - NeoForge")
-    modLoaders.add(modBrand)
-    dryRun.set(
-        providers.environmentVariable("MODRINTH_TOKEN").orNull == null ||
-            providers.environmentVariable("CURSEFORGE_TOKEN").orNull == null,
-    )
-    maxRetries.set(6)
+// extensions.configure<ModPublishExtension> {
+//     file.set(tasks.named<Jar>(publicationTaskName).flatMap { it.archiveFile })
+//     changelog.set(
+//         if (rootProject.file("changelog.md").exists()) {
+//             rootProject.file("changelog.md").readText()
+//         } else {
+//             "Allan, please add details! (tr messed up the changelog)"
+//         },
+//     )
+//     version.set(rootProject.property("mod_version").toString())
+//     type.set(STABLE)
+//     displayName.set("${rootProject.property("mod_version")}-$mcVersion - NeoForge")
+//     modLoaders.add(modBrand)
+//     dryRun.set(
+//         providers.environmentVariable("MODRINTH_TOKEN").orNull == null ||
+//             providers.environmentVariable("CURSEFORGE_TOKEN").orNull == null,
+//     )
+//     maxRetries.set(6)
 
-    curseforge {
-        accessToken.set(providers.environmentVariable("CURSEFORGE_TOKEN"))
-        projectId.set("694358")
-        projectSlug.set("itemswapper")
-        minecraftVersions.add(mcVersion)
-        clientRequired.set(true)
-        serverRequired.set(false)
-        javaVersions.add(JavaVersion.VERSION_25)
-    }
+//     curseforge {
+//         accessToken.set(providers.environmentVariable("CURSEFORGE_TOKEN"))
+//         projectId.set("694358")
+//         projectSlug.set("itemswapper")
+//         minecraftVersions.add(mcVersion)
+//         clientRequired.set(true)
+//         serverRequired.set(false)
+//         javaVersions.add(JavaVersion.VERSION_25)
+//     }
 
-    modrinth {
-        accessToken.set(providers.environmentVariable("MODRINTH_TOKEN"))
-        projectId.set("RPOSBQgq")
-        minecraftVersions.add(mcVersion)
-    }
-}
+//     modrinth {
+//         accessToken.set(providers.environmentVariable("MODRINTH_TOKEN"))
+//         projectId.set("RPOSBQgq")
+//         minecraftVersions.add(mcVersion)
+//     }
+// }
 
-tasks.named("publishMods") {
-    onlyIf {
-        !(mcVersion.contains("w") || mcVersion.contains("rc") || mcVersion.contains("pre"))
-    }
-    dependsOn(tasks.named("shadowJar"), tasks.named("jarJar"))
-}
+// tasks.named("publishMods") {
+//     onlyIf {
+//         !(mcVersion.contains("w") || mcVersion.contains("rc") || mcVersion.contains("pre"))
+//     }
+//     dependsOn(tasks.named("shadowJar"), tasks.named("jarJar"))
+// }

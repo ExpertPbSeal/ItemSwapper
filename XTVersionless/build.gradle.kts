@@ -45,7 +45,7 @@ extensions.configure<PublishingExtension> {
     publications {
         create<MavenPublication>("mavenJava") {
             groupId = "dev.tr7zw"
-            artifactId = "ItemSwapper-versionless"
+            artifactId = "ItemSwapperNeoForge-versionless"
             version = "${rootProject.property("mod_version")}-SNAPSHOT"
 
             artifact(tasks.named("jar")) {

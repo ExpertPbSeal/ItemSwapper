@@ -22,7 +22,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class ServerItemHandler {
 
-    private static final Logger network_logger = LogManager.getLogger("ItemSwapper-Network");
+    private static final Logger network_logger = LogManager.getLogger("ItemSwapper NeoForge Network");
     private static final ConfigManager<Config> configManager = ConfigHolder.getInstance().getGeneral();
     private final ServerProviderManager providerManager;
     private final ServerPlayerManager playerManager;
