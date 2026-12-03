@@ -1,0 +1,43 @@
+# Regenerate the gitignored gradle wrapper jar
+name: gradle wrapper bootstrap
+description: Install pinned Gradle distribution & materialise gradle-wrapper.jar.
+
+inputs:
+  dependency-graph:
+    description: forwarded to gradle/actions/setup-gradle
+    required: false
+    default: disabled
+
+outputs:
+  gradle-version:
+    description: version read from gradle-wrapper.properties
+    value: ${{ steps.version.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - name: read gradle version
+      id: version
+      shell: bash
+      run: echo "version=$(sed -n 's/^distributionUrl=.*gradle-\(.*\)-bin\.zip$/\1/p' gradle/wrapper/gradle-wrapper.properties)" >> "$GITHUB_OUTPUT"
+    # caches gradle files
+    - name: setup gradle
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: ${{ steps.version.outputs.version }}
+        gradle-home-cache-cleanup: true
+        dependency-graph: ${{ inputs.dependency-graph }}
+    # generate the jar in a bare build
+    - name: generate wrapper jar
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/wrapper"
+        cd "$RUNNER_TEMP/wrapper"
+        touch settings.gradle.kts
+        gradle wrapper --gradle-version "$VERSION" --distribution-type bin
+        cp gradle/wrapper/gradle-wrapper.jar "$GITHUB_WORKSPACE/gradle/wrapper/gradle-wrapper.jar"
+      env:
+        VERSION: ${{ steps.version.outputs.version }}
+    - name: make wrapper executable
+      shell: bash
+      run: chmod +x ./gradlew
